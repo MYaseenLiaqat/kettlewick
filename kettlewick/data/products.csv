@@ -1,0 +1,31 @@
+sku,name,category,price,final_sale,warranty_months
+KW-CK-001,Cast Iron Skillet 26cm,Cookware,6500,N,0
+KW-CK-002,Non-stick Frying Pan 24cm,Cookware,3800,N,0
+KW-CK-003,Stainless Steel Pot 5L,Cookware,5200,N,0
+KW-CK-004,Pressure Cooker 7L,Cookware,8900,N,0
+KW-CK-005,Carbon Steel Wok 32cm,Cookware,4200,N,0
+KW-CK-006,Saucepan Set (3),Cookware,9800,N,0
+KW-CK-007,Clearance Grill Pan,Cookware,2200,Y,0
+KW-TW-001,Dinner Set 24pc,Tableware,12500,N,0
+KW-TW-002,Glass Tumblers (6),Tableware,1800,N,0
+KW-TW-003,Ceramic Mugs (4),Tableware,2400,N,0
+KW-TW-004,Serving Bowls (3),Tableware,3100,N,0
+KW-TW-005,Cutlery Set 24pc,Tableware,4600,N,0
+KW-TW-006,Clearance Tea Set,Tableware,2900,Y,0
+KW-SA-001,Electric Kettle 1.7L,Small Appliances,5400,N,12
+KW-SA-002,Blender 600W,Small Appliances,9500,N,12
+KW-SA-003,Toaster 2-Slice,Small Appliances,6200,N,12
+KW-SA-004,Hand Mixer,Small Appliances,4800,N,12
+KW-SA-005,Air Fryer 4L,Small Appliances,18900,N,24
+KW-SA-006,Coffee Maker,Small Appliances,14500,N,24
+KW-SA-007,Clearance Sandwich Maker,Small Appliances,3500,Y,12
+KW-TX-001,Bath Towel Set (4),Textiles,4200,N,0
+KW-TX-002,Kitchen Towels (6),Textiles,1500,N,0
+KW-TX-003,Bedsheet Set Queen,Textiles,6800,N,0
+KW-TX-004,Cushion Covers (4),Textiles,2600,N,0
+KW-TX-005,Clearance Table Runner,Textiles,1200,Y,0
+KW-ST-001,Glass Jars (6),Storage,3300,N,0
+KW-ST-002,Lunch Box Set,Storage,2100,N,0
+KW-ST-003,Spice Rack 16 Jars,Storage,4500,N,0
+KW-ST-004,Food Containers (10),Storage,3900,N,0
+KW-ST-005,Bread Bin,Storage,2800,N,0

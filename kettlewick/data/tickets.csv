@@ -1,0 +1,71 @@
+ticket_id,created_date,customer_id,order_id,channel,status,text
+T0001,2026-03-12,C039,10012,email,closed,Order 10012 mein jo cheez aayi hai woh tooti hui hai. Replace kar dein please.
+T0002,2026-03-16,C011,10025,whatsapp,closed,I was charged a shipping fee on order 10025. I thought shipping was free?
+T0003,2026-03-20,C121,10032,email,closed,I want to return something from order 10032. It is unused. Is that possible?
+T0004,2026-03-28,C015,10037,whatsapp,closed,The appliance from order 10037 stopped working. Is it under warranty?
+T0005,2026-04-01,C028,10049,whatsapp,closed,Can I send back order 10049? I changed my mind.
+T0006,2026-04-04,C119,10067,email,closed,I was charged a shipping fee on order 10067. I thought shipping was free?
+T0007,2026-05-01,C049,10099,whatsapp,closed,I want to return something from order 10099. It is unused. Is that possible?
+T0008,2026-05-05,C106,10102,web_chat,closed,I was charged a shipping fee on order 10102. I thought shipping was free?
+T0009,2026-05-06,C104,10113,web_chat,closed,I was charged a shipping fee on order 10113. I thought shipping was free?
+T0010,2026-05-06,C126,10106,email,closed,Order 10106 mein jo cheez aayi hai woh tooti hui hai. Replace kar dein please.
+T0011,2026-05-14,C011,10131,whatsapp,closed,Can I send back order 10131? I changed my mind.
+T0012,2026-05-14,C025,10128,whatsapp,closed,Can I send back order 10128? I changed my mind.
+T0013,2026-05-15,C011,10131,email,closed,The appliance from order 10131 stopped working. Is it under warranty?
+T0014,2026-05-16,C104,10141,web_chat,closed,Can I send back order 10141? I changed my mind.
+T0015,2026-05-18,C034,10132,whatsapp,closed,Order 10132 mein jo cheez aayi hai woh tooti hui hai. Replace kar dein please.
+T0016,2026-05-23,C132,10145,email,closed,Can I send back order 10145? I changed my mind.
+T0017,2026-06-04,C052,10168,web_chat,closed,Order 10168 mein jo cheez aayi hai woh tooti hui hai. Replace kar dein please.
+T0018,2026-06-06,C052,10168,email,closed,I was charged a shipping fee on order 10168. I thought shipping was free?
+T0019,2026-06-15,C030,10190,whatsapp,closed,I want to return something from order 10190. It is unused. Is that possible?
+T0020,2026-06-20,C007,10193,web_chat,closed,I was charged a shipping fee on order 10193. I thought shipping was free?
+T0021,2026-06-21,C122,10199,whatsapp,closed,Order 10199 mein jo cheez aayi hai woh tooti hui hai. Replace kar dein please.
+T0022,2026-06-22,C007,10193,web_chat,closed,I was charged a shipping fee on order 10193. I thought shipping was free?
+T0023,2026-06-23,C047,10198,whatsapp,closed,The item in order 10198 arrived broken. I have photos. What do I do?
+T0024,2026-06-27,C148,10208,email,closed,Order 10208 mein jo cheez aayi hai woh tooti hui hai. Replace kar dein please.
+T0025,2026-07-02,C130,10223,whatsapp,closed,The appliance from order 10223 stopped working. Is it under warranty?
+T0026,2026-07-07,C008,10228,whatsapp,closed,Can I send back order 10228? I changed my mind.
+T0027,2026-07-07,C110,10227,email,closed,The appliance from order 10227 stopped working. Is it under warranty?
+T0028,2026-07-09,C023,10237,whatsapp,closed,Order 10237 mein jo cheez aayi hai woh tooti hui hai. Replace kar dein please.
+T0029,2026-07-10,C008,10228,email,closed,Can I send back order 10228? I changed my mind.
+T0030,2026-07-15,C032,10246,email,closed,I was charged a shipping fee on order 10246. I thought shipping was free?
+T0031,2026-07-17,C031,10245,whatsapp,closed,The appliance from order 10245 stopped working. Is it under warranty?
+T0032,2026-07-18,C036,10247,email,closed,Order 10247 mein jo cheez aayi hai woh tooti hui hai. Replace kar dein please.
+T0033,2026-07-21,C097,10255,web_chat,closed,Order 10255 mein jo cheez aayi hai woh tooti hui hai. Replace kar dein please.
+T0034,2026-07-28,C092,10268,web_chat,closed,I want to return something from order 10268. It is unused. Is that possible?
+T0035,2026-07-31,C089,10278,email,closed,The appliance from order 10278 stopped working. Is it under warranty?
+T0036,2026-08-03,C020,10281,web_chat,closed,I want to return something from order 10281. It is unused. Is that possible?
+T0037,2026-08-05,C020,10281,email,closed,Can I send back order 10281? I changed my mind.
+T0038,2026-08-08,C002,10284,web_chat,closed,The appliance from order 10284 stopped working. Is it under warranty?
+T0039,2026-08-09,C117,10288,whatsapp,closed,I was charged a shipping fee on order 10288. I thought shipping was free?
+T0040,2026-08-10,C002,10284,email,closed,Order 10284 mein jo cheez aayi hai woh tooti hui hai. Replace kar dein please.
+T0041,2026-08-13,C031,10292,email,closed,I want to return something from order 10292. It is unused. Is that possible?
+T0042,2026-08-15,C119,10294,email,closed,I want to return something from order 10294. It is unused. Is that possible?
+T0043,2026-08-19,C129,10306,email,closed,The appliance from order 10306 stopped working. Is it under warranty?
+T0044,2026-08-31,C078,10339,web_chat,closed,I was charged a shipping fee on order 10339. I thought shipping was free?
+T0045,2026-08-31,C100,10332,email,closed,The appliance from order 10332 stopped working. Is it under warranty?
+T0046,2026-09-01,C100,10332,email,closed,The appliance from order 10332 stopped working. Is it under warranty?
+T0047,2026-09-04,C145,10333,whatsapp,closed,I was charged a shipping fee on order 10333. I thought shipping was free?
+T0048,2026-09-07,C102,10342,web_chat,closed,Order 10342 mein jo cheez aayi hai woh tooti hui hai. Replace kar dein please.
+T0049,2026-09-07,C005,10358,web_chat,closed,Can I send back order 10358? I changed my mind.
+T0050,2026-09-12,C056,10377,web_chat,closed,I was charged a shipping fee on order 10377. I thought shipping was free?
+T0051,2026-09-15,C135,10376,web_chat,closed,The item in order 10376 arrived broken. I have photos. What do I do?
+T0052,2026-09-16,C044,10374,web_chat,closed,The appliance from order 10374 stopped working. Is it under warranty?
+T0053,2026-09-17,C135,10376,whatsapp,closed,Can I send back order 10376? I changed my mind.
+T0054,2026-09-28,C140,10392,email,closed,Can I send back order 10392? I changed my mind.
+T0055,2026-10-02,C120,10396,whatsapp,closed,Can I send back order 10396? I changed my mind.
+T0056,2026-10-03,C037,10399,web_chat,closed,I want to return something from order 10399. It is unused. Is that possible?
+T0057,2026-10-07,C059,10410,whatsapp,closed,Can I send back order 10410? I changed my mind.
+T0058,2026-10-08,C121,10412,email,closed,I was charged a shipping fee on order 10412. I thought shipping was free?
+T0059,2026-10-20,C073,10439,web_chat,closed,The appliance from order 10439 stopped working. Is it under warranty?
+T0060,2026-10-23,C021,10444,whatsapp,closed,I was charged a shipping fee on order 10444. I thought shipping was free?
+T0061,2026-10-26,C133,10443,web_chat,closed,I was charged a shipping fee on order 10443. I thought shipping was free?
+T0062,2026-10-29,C077,10453,email,closed,Can I send back order 10453? I changed my mind.
+T0063,2026-10-31,C064,10459,whatsapp,closed,The appliance from order 10459 stopped working. Is it under warranty?
+T0064,2026-11-09,C121,10475,email,closed,I was charged a shipping fee on order 10475. I thought shipping was free?
+T0065,2026-11-09,C115,10479,whatsapp,closed,Can I send back order 10479? I changed my mind.
+T0066,2026-11-17,C023,10482,email,closed,The item in order 10482 arrived broken. I have photos. What do I do?
+T0067,2026-11-19,C119,10495,email,closed,Can I send back order 10495? I changed my mind.
+T0068,2026-11-23,C015,10497,whatsapp,open,Can I send back order 10497? I changed my mind.
+T0069,2026-11-24,C087,10511,whatsapp,open,Order 10511 still shows shipped. Can you give me a delivery date?
+T0070,2026-11-26,C024,10517,email,open,"Mera order 10517 abhi tak nahi aya, kab tak deliver hoga?"
