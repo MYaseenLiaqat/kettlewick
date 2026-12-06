@@ -8,7 +8,6 @@
 | B. Service | Done: `src/`, tests in `tests/` |
 | C. Evaluation | Done: `eval/` (30 questions, results in `eval/RESULTS.md`) |
 | D. Review of AI code | Done: `review/support_bot.py`, `review/REVIEW.md`, tests in `tests/test_review_support_bot.py` (work is on the `part-d-review` branch) |
-| E. Live session | Not done yet. It happens after submission. |
 
 What changed from the design, and why: `docs/DESIGN-DRIFT.md`. Decision log: `docs/DECISIONS.md`. AI use: `AI_LOG.md`.
 
