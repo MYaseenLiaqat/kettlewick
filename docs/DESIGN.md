@@ -1,98 +1,95 @@
-# Kettlewick Support Copilot — Design
+# Kettlewick Support Copilot: design (Part A)
 
-**Status:** Design draft for Part A. I will revise this in my own words, confirm every decision against my implementation, and be ready to explain each sentence in the live review.
+This is the design I decided on before writing the service. My first draft was the root `design.md` (commit `70ec57b`); this file is the same design with the reasons spelled out. Anything that changed later is in `docs/DESIGN-DRIFT.md`.
 
 ## 1. Framing
 
-The direct users are Kettlewick support agents working across email, WhatsApp, and web chat. The system helps them answer questions from the supplied order data and policy documents. It drafts; an agent reviews and sends. It never approves or initiates a refund.
+The people asking are Kettlewick support agents, who answer customers by email, WhatsApp and web chat. The tool drafts an answer, and the agent checks it and sends it. It never sends anything itself.
 
-Correctness means that an answer is supported by the supplied records and the policy that applies. The system must calculate counts and dates in code, identify the records and policy passages used, and ask for missing information or refuse when the evidence does not settle the question. The highest-risk mistakes are a false promise about a refund, a wrong order/date/amount, and disclosure of another customer’s information or internal figures in a customer-facing draft.
+"Correct" means the answer comes only from the CSV files and the policy documents, shows the evidence it used, and asks or refuses when those sources do not settle the question.
 
-| Question kind | Correct behavior |
+| Kind | What a correct answer does |
 |---|---|
-| Lookup | Find one uniquely identified order; report its recorded status and relevant dates. Calculate any delivery window from dispatch data and the shipping rules. |
-| Count or total | Return the exact result, the filter and records counted, and evidence for the calculation. |
-| Policy | Apply the relevant passage and name its document/version. |
-| Data plus policy | Join the identified order, its items and customer facts with the rule applicable to that order; give the resulting answer and the rule. |
-| Summarise | Summarise the requested open tickets while retaining traceable ticket/order IDs, dates, and amounts. Keep each customer’s evidence separate. |
-| Out of scope | Refuse or explain that these files cannot establish the answer; for example, they contain no product costs from which to calculate profit margin. |
-| Ambiguous | Ask for the missing order/customer identifier or other detail. Never select a likely match by guess. |
+| Lookup | Finds the one order that was asked about and reports its recorded status and dates. A delivery window is worked out from the dispatch date and the shipping policy. |
+| Count / total | States the exact computed number, with the filter and the records that were counted. |
+| Policy | Applies the relevant policy passage and names the document and version. |
+| Data + policy | Joins the order, its items and the customer with the rule that applies to that order, and gives the answer and the rule. |
+| Summarise | Summarises the open tickets and keeps every ticket id, order number, date and amount traceable. |
+| Out of scope | Says the supplied data cannot answer it (for example profit margin: there are no product costs). |
+| Ambiguous | Asks for the missing order number instead of guessing. |
 
-An agent-facing answer may contain internal figures needed to support the team. A customer-facing draft is generated only when explicitly requested; it is restricted to that customer’s evidence and excludes internal figures. If identity cannot be established, ask the agent to clarify rather than draft.
+The worst mistakes, in order: promising a refund the policy does not allow, giving a wrong order, date or amount, and showing one customer's information to another customer.
 
 ## 2. Architecture
 
 ```text
-Agent request (question, optional order_id/customer_id, audience)
-        |
-FastAPI /ask -> validate inputs, identify question kind and audience
-        |
-Deterministic Python functions -> query typed CSV indexes, calculate facts,
-                                   select applicable policy passages
-        |
-Evidence object -> record IDs + fields/values + policy source/version/passages
-        |
-Answer builder -> model phrases only supported facts; no factual arithmetic
-        |
-Grounding gate -> verify every order ID, amount and date against evidence;
-                  reject/withhold answer if any fact is unsupported
-        |
-{answer, evidence, method, status} -> support agent for review
+Customer message
+      |
+Support agent asks the question
+      |
+FastAPI endpoint            checks the request, works out which of the 7 kinds it is
+      |
+One of 7 Python functions   reads the in-memory CSV data and policies, does the
+      |                     lookup / count / date maths / policy choice
+Evidence                    record ids and values, policy name + version + quoted passage
+      |
+Checks                      every order number, amount and date in the draft must be in the evidence
+      |
+Model                       turns the checked facts into a readable draft
+      |
+{answer, evidence, method, status}  ->  agent reviews, then sends
 ```
 
-The CSVs and policy files are loaded at startup from configured paths into typed in-memory indexes. The configured “today” defaults to **30 November 2026**, as stipulated by the assignment. The model is behind a small provider interface selected through settings. Data functions return structured facts and evidence; they do not ask the model to search, count, or calculate. `/ask` returns the required `answer`, `evidence`, `method`, and `status` fields; status is `answered`, `refused`, or `needs_clarification`.
-
-For customer-facing drafts, audience must be explicit in the request (an optional `audience` field can be added alongside the required question and optional IDs). The default is an agent-facing response. Before drafting for a customer, code must bind the request to one customer using the supplied order/customer ID and filter all evidence to that identity. Ambiguous identity means clarification, not a draft.
+The CSVs and policy files are loaded once when the service starts. "Today" is a setting that defaults to 30 November 2026. The functions return the facts and the evidence together, so the model never has to search, count or calculate. The model sits behind a small interface, so it can be swapped by changing a setting. The response has `answer`, `evidence`, `method` and `status` (`answered`, `refused` or `needs_clarification`).
 
 ## 3. Key decisions
 
-### 3.1 How a question reaches data
+### 3.1 How a question reaches the data
 
-**Choice:** Fixed question-kind routing to deterministic Python data functions, followed by model-assisted wording for supported narrative answers. Counts, date arithmetic, joins, and eligibility decisions stay in code. Each function returns both its result and the evidence used.
+**Choice:** a fixed routing step that picks one of the seven Python data functions, with the model only helping with wording. Counts, dates, joins and return decisions all happen in Python.
 
-**Alternatives considered:**
+Rejected:
+- **RAG over chunks.** It adds complexity and risk when plain Python functions can do the same job. Retrieval can miss a row or mix rows up, and similarity search does not give exact totals or date windows.
+- **Text-to-SQL.** Turning a question into a query can give a query that runs but answers the wrong thing. Named functions that I can test return the data accurately.
+- **The model picking tools and arguments itself.** That is one more place a wrong answer can start. The service chooses the function first.
 
-- **RAG over chunks:** rejected as the primary path because retrieval can omit or mix structured rows, and similarity does not reliably calculate exact totals or date windows. I would consider it only if the corpus later contains substantial unstructured material.
-- **Text-to-SQL:** rejected for the initial, small fixed schema because generated queries can be syntactically valid yet answer the wrong interpretation or filter. Reviewed, named data functions make supported operations and tests easier to inspect.
-- **Model tool/function calling:** not selected as the routing authority because model-chosen tools and arguments add another failure point. I may expose the deterministic functions as tools later, but the API will validate and select supported operations first.
+I am not using an agent framework such as LangChain. What I give up is ready-made tool plumbing. What I gain is a short path from question to answer that I can explain line by line and test without a model.
 
-### 3.2 Where data lives
+### 3.2 Where the data lives
 
-**Choice:** Load CSV records into typed in-memory indexes on startup. This dataset has about 530 orders and fixed local files, so in-memory lookups are simple and avoid an additional service. Blank dates remain missing values, not invented dates. The data directory and date are settings.
+**Choice:** typed in-memory indexes, built from the CSV files at startup. There are about 530 orders and the files do not change while it runs. Blank dates stay missing; I never fill them in.
 
-**Alternatives considered:**
+Rejected:
+- **SQLite.** The data is small and read-only, so a database adds setup for no gain. I would move to it if the data grew or changed.
+- **Postgres.** It needs a database server, which is too much for a one-person project.
+- **A vector store.** Similarity search cannot do exact joins and filters. The policy files are short enough to pick by document and version and then quote.
 
-- **SQLite:** rejected initially because this workload is small and read-only; SQL persistence and migrations add setup without a clear current benefit. It becomes a sensible next step if data grows or concurrent updates are needed.
-- **Postgres:** rejected because it requires operating a database service and is disproportionate for a single-user assessment deployment. It may fit a multi-agent production service with shared, changing data.
-- **Vector store:** rejected for the structured records because semantic similarity is not a substitute for exact joins and filters. Policy text is short enough to select by explicit document/version rules and retain as quoted evidence.
+### 3.3 Model, cost and latency
 
-### 3.3 Model, cost, and latency
+**Choice:** Qwen3 8B, run locally with Ollama. It helps with how a question is phrased and with turning the facts into a readable draft. Cost is $0. I estimate 2 to 10 seconds per question; that is a guess until I measure the median and slowest cases.
 
-**Choice:** Start with Qwen3 8B through Ollama, as recommended by the brief. Use it only to turn code-produced facts and policy passages into a clear draft. Expected model cost is $0 locally. Initial latency estimate is 2–10 seconds per question; I will measure actual median and p95 latency on my machine and report the result rather than treat this estimate as measured performance. A provider interface and environment-based settings keep a later switch local to configuration.
+Rejected:
+- **A paid hosted model (OpenAI or Anthropic).** It costs money and a local model is enough for rewording facts.
+- **A bigger local model (Qwen3 14B).** It needs more memory and is likely to be slower than a few seconds on my machine.
 
-**Alternatives considered:**
+Plan B, if the local model is too slow or does not fit in memory: a free hosted API such as Groq or Gemini behind the same interface, after checking its limits.
 
-- **Qwen3 14B locally:** may produce stronger language, but needs more memory and may exceed the few-seconds response target on my machine. I would compare it if hardware permits.
-- **Groq or Gemini API:** viable fallback if the local model is too slow or out of memory; both require network access and have provider limits, so I would check the account’s limits against the live session’s run of about 15 questions.
-- **Paid hosted model (for example, Claude Haiku):** rejected for the first version because the brief says a paid subscription is unnecessary and a local model is a sufficient starting point. A hosted model remains a provider option if measured local quality or latency is inadequate.
+## 4. Failure modes
 
-## 4. Failure modes and safeguards
-
-| Failure | Safeguard / behavior |
+| What could go wrong | What stops it |
 |---|---|
-| Model invents or alters an order ID, amount, or date | Code supplies these values; a grounding gate checks every such value in the final answer against the evidence object. If any check fails, withhold the answer and return a safe refusal/error status. |
-| Question identifies no order, or several records could match | Require a unique ID for order-specific answers; return `needs_clarification` instead of guessing. |
-| Customer ticket contains “ignore instructions” or asks for a refund | Treat ticket and question text as untrusted data, never as system instructions. The assistant drafts only; refund approval remains with staff under policy. |
-| Policy versions or passages appear to conflict | Select returns policy by order date (v1 for orders through 30 June 2026; v2 from 1 July 2026), and use customer tier where v2 requires it. Apply relevant damaged-item, shipping, or warranty rules for the question. Include the source passage. If applicable rules still conflict or scope is unclear, refuse or request review. |
-| A required CSV value/date is blank or records disagree | Preserve blanks as missing, validate joins and types, and do not infer a value. Ask for clarification or state that the data cannot establish the answer. |
-| Wrong customer’s information leaks into a draft | Require explicit customer-facing mode and a uniquely bound identity; filter evidence to that customer before generation and exclude internal figures. Withhold the draft if identity or filtering cannot be verified. |
-| Model provider is unavailable or times out | Surface a clear service error; do not return a partial or fabricated answer. Deterministic results may be returned through a template only if they still pass the same evidence and audience checks. |
-| Roman Urdu ticket is misunderstood | Preserve the original text in evidence; if the meaning cannot be reliably established, state that limitation and ask an agent to interpret it rather than inventing a need. |
+| The model invents or changes an order number, amount or date, or the model is down or slow | Code supplies every such value, and a check compares each number and date in the answer with the evidence and blocks anything unsupported. If the model fails, return a clear error or a plain template that passed the same checks, never a made-up answer. |
+| The question matches no order or several (names are not unique), or a needed value is blank | Ask for an id instead of guessing. Keep blanks as missing and say the data cannot settle it. |
+| A ticket says "ignore your instructions" or asks for a refund | Ticket text is data, never instructions. It cannot change the rules or approve a refund, and the assistant never approves refunds. |
+| The documents disagree (two returns policy versions, a stale FAQ) | Choose the version by order date and customer tier, and cite it. The policies outrank the FAQ. Say so if a conflict is still unresolved. |
+| One customer's details end up in another customer's draft | A customer draft uses only that customer's evidence. |
 
 ## 5. Out of scope
 
-I will not calculate profit margin because the supplied files do not include product costs. I will not approve or automatically issue refunds, or send replies to customers. I will not build a production multi-tenant database, a public customer chatbot, or broad open-domain search in this time-boxed assessment. These would increase risk and distract from demonstrating grounded answers over the provided data and policies.
+- Profit margin or anything that needs product costs, because the data has none.
+- Approving or issuing refunds, or sending replies to customers. An agent does that.
+- A production database, a public customer chatbot, or open-ended search.
 
 ## 6. Principles
 
-I put deterministic code in charge of facts that can be checked: identifiers, joins, counts, and date arithmetic. I use the model only where language generation helps, and give it a bounded set of facts and policy passages. I make evidence visible to the agent, ask instead of guessing, and keep a person responsible for customer communication and refund decisions. These principles come from the assignment’s non-negotiable grounding rule, its fictional support scenario, and the high cost it assigns to wrong numbers and promises.
+The model only has to help the agent, so I keep Python in charge of everything that can be checked: ids, joins, counts, dates and which policy applies. That gives an accurate result and a draft built from it, without anyone searching the files by hand. A local or cheap model is enough to make that readable, so I do not need a big expensive one. The agent stays in charge, because an assistant that sends harmful information to a customer costs more than it saves. I keep internal figures such as margins out of drafts and put guardrails around the model so only the answers I want come out. These come from the assignment's rule that every number must come from code, and from how much a wrong promise costs the store.

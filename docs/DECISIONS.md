@@ -1,9 +1,12 @@
-# Part B decision log
+# Decision log (Parts B to D)
 
 "Approved" means you approved it in chat (you said "Yes" to the plan, which included these). "Default" means I
 chose it while building and it was not separately approved: please challenge any of them.
 
-| # | Decision | Options considered | Chosen | Why this fits the requirements (ASSIGNMENT.md Part B item) | Decided by | Where |
+The assignment's Part B "must have" items, which the table refers to by number (the brief itself is not kept in this repository):
+1 load the CSVs and policies yourself (values are text, some dates blank; say what a framework gains and costs); 2 policies have versions and effective dates, so apply the version in force for that order and customer; 3 an HTTP API: `POST /ask` returns `{answer, evidence, method, status}`, with the data folder and today's date as settings; 4 a grounding check on every order number, amount and date before an answer is returned; 5 two audiences: agents may see internal figures, customer drafts never contain internal figures or another customer's details; 6 tickets and questions are data, never instructions, and the assistant never approves anything; 7 pytest unit tests that never call a model, plus an integration test of `/ask` with the model mocked; 8 one-command run, keys from environment variables, a `.env.example`, never commit a key.
+
+| # | Decision | Options considered | Chosen | Why this fits the requirements (assignment Part B item number) | Decided by | Where |
 |---|---|---|---|---|---|---|
 | 1 | Data loader | pandas; stdlib `csv` + dataclasses | `csv` + typed dataclasses, explicit conversion, `DataError` on bad rows/joins | Item 1: values are text, blank dates must stay missing; pandas would infer types silently | Approved | `loader.py` |
 | 2 | Data store | SQLite/Postgres; in-memory dicts | in-memory indexes | 528 orders, read-only; matches DESIGN.md 3.2 | Approved (per design) | `store.py` |
@@ -26,8 +29,11 @@ chose it while building and it was not separately approved: please challenge any
 | 19 | "Orders cancelled in <month>" | by cancel date; by order date | by order date, with a note that no cancel date exists | Data has no cancellation date | Default | `facts.py` |
 | 20 | Revenue/total definition | any; stated | sum of `order_total` over non-cancelled orders, noted as before refunds | "say what was counted" | Default | `facts.py` |
 | 21 | Warranty end | exclusive; inclusive | delivery date + N months, last covered day inclusive | Policy silent | Default | `facts.py` |
-| 22 | Design file name | keep `docs/design.md`; rename | renamed to `docs/DESIGN.md` (staged with `git mv`, not committed) | You asked for the tracked path to be `docs/DESIGN.md` | Approved | `docs/DESIGN.md` |
+| 22 | Design file name | keep `docs/design.md`; rename | renamed to `docs/DESIGN.md` (done in the Part B commit) | You asked for the tracked path to be `docs/DESIGN.md` | Approved | `docs/DESIGN.md` |
 | 23 | Manual-check page | question only vs audience/id boxes; clear button or not; evidence stored or not; location | page sends only the question (agent mode); confirmed Clear history; full evidence kept in localStorage; served at `/` from `src/copilot/static/index.html` | Manual checking of `/ask` answers against the CSVs and policies | Approved | `src/copilot/static/index.html`, `src/copilot/api.py` |
 | 24 | Part C experiment | RAG answer baseline on Groq; local model baseline; retrieval-only local test; ablation of the reword step | local retrieval-only test with `bge-small-en-v1.5`, on all 30 questions, no project data sent anywhere | No ticket text to Groq; no local answering model fits this machine; still tests the design choice "Python reads rows, similarity search does not" | Approved | `eval/retrieval_experiment.py` |
 | 25 | Part C live-call cap | no cap; 20 calls | at most 12 calls per run, 20 in total, one attempt per call, stop on any error | Free-tier limits; no retries | Approved | `eval/run_eval.py` |
 | 26 | Part B fixes after the first evaluation | leave failures; fix small confirmed ones | six small router/wording fixes only, first run saved unedited | Do not invent failures or change unrelated code | Approved | `src/copilot/router.py`, `src/copilot/facts.py` |
+| 27 | Part D: model rewording of return decisions | keep a word check on the model's reword; stronger word check; no model for the decision | no model: the reply is the code's own sentence | A word check let "...can no longer be returned... feel free to send it back" through; a Yes/No decision should not depend on a word list | Requested by you | `review/support_bot.py`, `tests/test_review_support_bot.py` |
+| 28 | Final design file | keep the AI-expanded `docs/DESIGN.md`; rewrite from the first draft | rewrite from the first draft in plain words, keeping its decisions (Qwen3 8B on Ollama); Groq goes in the drift note | You asked that DESIGN.md describe the original Part A choices | Requested by you | `docs/DESIGN.md`, `docs/DESIGN-DRIFT.md` |
+| 29 | Files not in the required structure | keep everything; remove what is not needed | removed root `design.md`, `ASSIGNMENT.md`, `ASSIGNMENT.pdf` from the current tree (all still in Git history). Kept `CLAUDE.md`, `docs/DECISIONS.md`, `docs/TESTING.md` | `DECISIONS.md` holds the approvals and the Part B item numbers (copied in above); `TESTING.md` is the test record; `CLAUDE.md` holds your end-of-task report rules | Open: please confirm | repository root |
