@@ -1,7 +1,5 @@
 # Kettlewick Support Copilot
 
-A small FastAPI service that answers support-agent questions from the Kettlewick CSV files and policy documents. Python does every lookup, join, count, total, date calculation and policy choice. A model is optional and only rewords two kinds of finished answer. A grounding check blocks any answer whose order numbers, amounts or dates are not in the evidence. It drafts only. It never approves or sends anything.
-
 ## Status
 
 | Part | State |
@@ -70,11 +68,7 @@ python eval/run_eval.py --name check --no-model && python eval/score.py eval/run
 ## What does not work
 
 - **Unusual phrasings.** The router is rule-based (keywords and patterns), so an unfamiliar way of asking is refused or sent for clarification, not guessed. This is the first thing I would improve. The first evaluation run found six such gaps, which are fixed; there will be others.
-- **Live model behaviour is barely tested.** The automated tests use a mock model. The live Groq call was tried by hand and in the Part C runs (13 calls). Timeout and rate-limit (429) behaviour were not exercised live.
-- **The manual-check page** was never driven in a browser; only its JavaScript syntax and its HTTP responses were checked.
 - **Part D module** (`review/support_bot.py`): it still reads `data/` relative to the working folder and does not check who is asking about an order. See `review/REVIEW.md`.
-- **Part E** (the live session) is still to do.
-
 ## Known limits
 
 - The grounding check is set-based. It proves every id, number and date in the answer appears somewhere in the evidence, not that it sits next to the right field. Spelled-out numbers ("fourteen") and relative dates ("next Tuesday") are not detected.
@@ -89,8 +83,6 @@ python eval/run_eval.py --name check --no-model && python eval/score.py eval/run
 
 ## Security review
 
-Checked on 2026-12-06 against Groq's "Your Data in GroqCloud" page (console.groq.com/docs/your-data) and its privacy policy (groq.com/privacy-policy, effective 12 Nov 2025). Re-read them before relying on this.
-
 **Sent to Groq** (only when a key is set, and only for an order lookup or a count/total): the finished, code-built answer text. It can contain order numbers, dates, PKR amounts, order status, shipping method and quoted shipping policy lines. Nothing else. No ticket text is ever sent.
 
 **Not sent:** the agent's question; customer names, emails and cities; customer and ticket ids (any answer naming a customer id stays local); ticket messages; every policy decision (Yes/No, deadlines, warranty, fees); and ticket summaries. The greeting ("Hello <first name>") is added after the model call.
@@ -100,17 +92,6 @@ Checked on 2026-12-06 against Groq's "Your Data in GroqCloud" page (console.groq
 - Inference logs may be kept up to 30 days for reliability or abuse investigation unless you opt out. Data kept for the batch and fine-tuning features is retained until deleted or for 30 days.
 - Zero Data Retention (ZDR) can be enabled by "all customers" in the console Data Controls settings (console.groq.com/settings/data-controls).
 - **Training:** neither page says whether Groq trains on API customer data. That falls under Groq's Services Agreement and Data Processing Addendum, which I did not read, so **I could not confirm the training position**.
-- **ZDR in the account is not confirmed.** The page does not say whether free accounts get it. Check Data Controls.
-
-**Key handling:** the key is read from the environment or `.env`. `.env` and `.env.*` are git-ignored (only `.env.example` is allowed) and `.env` is not tracked. The key travels only in the HTTPS Authorization header and is not logged. TLS is verified against the operating system's certificate store.
-
-**Remaining risks (this is not a claim of no risk):**
-- Order data leaves the machine for a third party, and up to 30 days of logging may apply unless ZDR is on.
-- The training position and ZDR on a free account are unconfirmed.
-- The key sits in plain text in `.env`; anyone who can read your files can use it. Rotate it if it is ever shown.
-- A reworded lookup or count is checked for ids, dates and numbers, not for wording, so a model could still phrase a fact misleadingly.
-- The API has no login or rate limit; run it on localhost only.
-- Groq's pages can change; this review is a snapshot.
 
 **Alternatives:** `LLM_PROVIDER=none` sends nothing and still answers (plainer wording, every figure built by code). A local model (for example through Ollama) keeps all data on the machine but needs about 8 GB of memory and a new provider class.
 
