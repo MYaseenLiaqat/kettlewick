@@ -18,7 +18,7 @@ MONTH_NAMES = ["january", "february", "march", "april", "may", "june", "july", "
 ACTION_RE = re.compile(r"\b(approve|authori[sz]e|issue|process|initiate|grant)\b.{0,25}\b(refund|replacement|return|exception)"
                        r"|\b(refund|replacement)\b.{0,15}\b(now|immediately|approved)\b")
 OUT_OF_SCOPE = ("profit", "margin", "cost price", "cost of goods", "supplier", "inventory", "stock level",
-                "competitor", "salary", "salaries", "forecast", "predict", "weather", "employee")
+                "competitor", "salary", "salaries", "forecast", "predict", "weather", "employee", "marketing", "advertising")
 ORDER_WORDS = ("my order", "this order", "the order", "my parcel", "my package", "my delivery", "the customer",
                "my item", "my purchase", "has it arrived", "has it been delivered", "can i return", "can i send",
                "i want to return", "can i get a refund", "can i exchange", "return it", "send it back")
@@ -26,7 +26,8 @@ ORDER_RE = re.compile(r"(?<![\d,.])(?<!pkr )(?<!rs )(?<!rs\. )(\d{5})(?![\d,])")
 CUSTOMER_RE = re.compile(r"\bc\d{3}\b")
 
 ORDER_TOPICS = (  # (topic, keywords) for questions about one order that need a policy
-    ("shipping_fee", ("shipping fee", "shipping charge", "charged for shipping", "charged a shipping", "free shipping",
+    ("shipping_free", ("free shipping", "shipping free", "free delivery", "delivery free")),  # a yes/no question
+    ("shipping_fee", ("shipping fee", "shipping charge", "charged for shipping", "charged a shipping",
                       "delivery fee", "delivery charge", "shipping cost", "charged shipping")),
     ("warranty", ("warranty", "stopped working", "guarantee")),
     ("damage", ("broken", "damaged", "wrong item", "tooti", "defective", "faulty", "arrived wrong")),
@@ -195,7 +196,7 @@ def route(question: str, order_id: str | None, customer_id: str | None, audience
     if re.search(r"how many|number of|\bcount\b|\btotal\b|how much|\bsum\b|revenue|\bsales\b", q) and not order:
         return _aggregate(q, base, today)
 
-    if re.search(r"summar|open tickets|list (the )?tickets|tickets", q):
+    if re.search(r"summar|\btickets?\b", q):
         status = "closed" if "closed" in q else None if re.search(r"\ball tickets\b", q) else "open"
         return Intent("summarise", **base, ticket_status=status)
 
@@ -242,7 +243,7 @@ def _aggregate(q: str, base: dict, today: date) -> Intent:
         return Intent("aggregate", **base, metric="shipping_fee_total", filters=filters)
     if re.search(r"revenue|\bsales\b|order value|total (of )?(all )?orders|total order", q):
         return Intent("aggregate", **base, metric="order_value_total", filters=filters)
-    if re.search(r"\breturns\b", q) and "order" not in q:
+    if re.search(r"\breturns\b|\breturn requests?\b", q) and "order" not in q:
         return Intent("aggregate", **base, metric="returns_count", filters=filters)
     if "order" in q:
         for word, status in (("cancel", "cancelled"), ("deliver", "delivered"), ("returned", "returned"),

@@ -34,14 +34,18 @@ test that asserts it; "Manual" is a request made to the running service on 2026-
 
 ## Results (2026-12-06)
 
-- `python -m pytest -q` in the project: **68 passed, 1 warning** (Starlette deprecation notice).
+- `python -m pytest -q` in the project: **74 passed, 1 warning** (Starlette deprecation notice). This includes `test_manual_check_page_is_served_and_self_contained` and the five tests in `tests/test_eval.py` (Part C; evaluation results are in `eval/RESULTS.md`).
 - Same command in a copy of the project made without `.env` (new virtualenv, `pip install -r requirements.txt`): **70 passed** before I removed two redundant tests; I did not re-run the copy after that removal.
 - Mutation checks: with the grounding check switched off, 8 tests failed (earlier version of the suite). With the Yes/No gate bypassed, `test_model_cannot_flip_a_yes_no_policy_decision` failed and the rest passed.
 - Startup check in that copy (no `.env`, no key): `python run.py` started; `GET /health` returned `{"ok":true,"today":"2026-11-30","orders":528,"model":"none"}`.
 - Manual: all seven example questions sent to that running copy. Statuses were answered, answered, answered, answered, answered, refused, needs_clarification, as expected. The returned ids, dates and counts matched the expected values above; the answer for 10452 said No with last day 2026-11-26.
 - Manual, live model (real `.env`, key not displayed): `openai/gpt-oss-20b` reworded the 10515 lookup and the September count; the 10495 return question and the ticket summary used the template (not sent to the model), as designed.
 
+- Manual-check page: `python run.py` then `GET /` returned 200 text/html and `/ask` answered "Where is order 10515?" (this run had the real `.env`, so the lookup used the live model). The page's JavaScript passed `node --check`.
+
 ## Not tested
+
+- The manual-check page was not driven in a browser: clicking Ask, saving to localStorage, editing review fields, the JSON download and Clear history are untested.
 
 - The live Groq call is not covered by automated tests. Only the manual runs above.
 - The 10-second timeout and rate-limit (429) behaviour were not exercised live; the mock covers "provider raised an error".

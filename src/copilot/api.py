@@ -3,7 +3,10 @@ from __future__ import annotations
 
 from typing import Any, Literal
 
+from pathlib import Path
+
 from fastapi import FastAPI
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field, field_validator
 
 from .llm import LLMProvider, build_provider
@@ -12,6 +15,9 @@ from .policy import PolicyBook
 from .service import Service
 from .settings import Settings
 from .store import Store
+
+
+PAGE = Path(__file__).parent / "static" / "index.html"
 
 
 class AskRequest(BaseModel):
@@ -45,6 +51,10 @@ def create_app(settings: Settings | None = None, provider: LLMProvider | None = 
     def health() -> dict:
         return {"ok": True, "today": settings.today.isoformat(), "orders": len(service.store.orders),
                 "model": service.provider.name}
+
+    @app.get("/", include_in_schema=False)
+    def page() -> FileResponse:  # manual-check page, same origin as the API
+        return FileResponse(PAGE, media_type="text/html")
 
     @app.post("/ask", response_model=AskResponse)
     def ask(req: AskRequest) -> dict:

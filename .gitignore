@@ -10,3 +10,6 @@ __pycache__/
 .venv/
 venv/
 .pytest_cache/
+
+# Part C: the local embedding model download (optional experiment)
+eval/.model_cache/

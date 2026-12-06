@@ -259,3 +259,10 @@ def test_answers_naming_customers_are_not_sent_to_the_model(make_client):
 def test_default_audience_is_agent(client):
     d = ask(client, question="Where is order 10515?")
     assert "audience=agent" in d["method"] and not d["answer"].startswith("Hello")
+
+
+def test_manual_check_page_is_served_and_self_contained(client):
+    r = client.get("/")
+    assert r.status_code == 200 and r.headers["content-type"].startswith("text/html")
+    assert "http://" not in r.text and "https://" not in r.text  # no external requests
+    assert "innerHTML" not in r.text  # API text is inserted as plain text only

@@ -40,4 +40,8 @@ I did not edit docs/DESIGN.md (renamed from docs/design.md so the tracked path m
 
 8. Not built, as planned: a framework such as LangChain (no benefit for fixed queries), Docker, the evaluation set, the RAG baseline and the code review.
 
+9. Added after the build, at your request: a small manual-check page at `GET /` (`src/copilot/static/index.html`, plain HTML/JS, same origin as `/ask`). DESIGN.md has no frontend, so this is a deviation. It sends only `{question}` (agent mode) to `/ask`; review history, expected answers and notes stay in the browser's localStorage and are never sent to the API or the model. It is for localhost assessment use and has no login.
+
+10. Part C changed Part B in small ways, found by the first evaluation run (`eval/RESULTS.md`): the router now accepts singular "ticket" questions, "shipping free", "return requests" and marketing/advertising questions; a cancelled order's lookup states its shipping method; and "is shipping free" answers start with Yes or No. The Part C experiment is a local retrieval-only test, not the RAG answer baseline, because ticket text must not go to Groq and no local answering model runs on this machine. It supports DESIGN.md's rejection of retrieval as the main path for structured questions but does not measure generated-answer quality.
+
 Decisions and who approved each are in docs/DECISIONS.md.
