@@ -55,13 +55,12 @@ Re-run of the six affected questions after the fixes (`runs/run2-after-fixes-aff
 
 ## Three failures
 
-All three are from run 1 and are reproducible: run `python eval/run_eval.py --name x --no-model` on the pre-fix code (the same six failures appear without the model, so none of them is the model's doing). Three further failures from the same run are listed under the analyses.
+These are the three I analysed. All come from run 1 and can be reproduced by running `python eval/run_eval.py --name x --no-model` on the pre-fix code (the same six failures appear without the model, so none is the model's doing). The other two failures in that run were fixed the same way: Q5 (the lookup of a cancelled order left out its shipping method, so `facts.py` now states it) and Q8 ("return requests" was refused as unclear because the count branch only matched "returns"; one pattern was widened).
 
 ### 1. Singular "ticket" questions (Q21, Q22)
 
-- **What happened.** "What does the open ticket for order 10511 need?" returned a plain order lookup: delivery dates and status, but no ticket id and no ticket need. "Which open ticket belongs to customer C015, and what do they need?" was refused with the generic "cannot answer that".
+- **What happened.** "What does the open ticket for order 10511 need?" returned a plain order lookup: delivery dates and status, but no ticket id and no ticket need. "Which open ticket belongs to customer C015, and what do they need?" was refused with the generic "cannot answer that". The answer was true but answered a different question, so it would not have looked wrong at a glance.
 - **Root cause.** The router only recognised ticket questions that contained the words "summar", "open tickets", "list tickets" or "tickets". The singular "ticket" matched none of them, so a question with an order id fell through to the order lookup and one with only a customer id fell through to the final refusal. The ticket handler already filtered by order and by customer; the question never reached it.
-- **Why it matters.** Q21's answer was well-formed and true but answered a different question, so it would not have looked wrong at a glance.
 - **Change.** One pattern in `src/copilot/router.py` now accepts `\btickets?\b`. Both questions now pass, and the tickets' needs read correctly: T0068 asks to return order 10497, T0069 and T0070 ask where their orders are.
 
 ### 2. "Is shipping free for order 10515?" (Q18)
@@ -75,14 +74,9 @@ All three are from run 1 and are reproducible: run `python eval/run_eval.py --na
 - **What happened.** The status was correctly `refused`, but the text was "I am not sure which of these you mean. Please rephrase." That tells the agent to try again instead of telling them the data holds no marketing figures.
 - **Root cause.** "How much" sent the question into the count-and-total branch, which found no recognised measure and answered with its "rephrase" message. The out-of-scope list had no word for marketing spend, so the correct refusal text was never reached.
 - **Change.** Added "marketing" and "advertising" to the out-of-scope list in `router.py`. The question now gets "The Kettlewick files cannot answer that. They hold orders, returns, tickets and policies, and no product costs, margins, stock or staff data."
-- **Still open.** The out-of-scope check is a keyword list, so a differently worded question about something the files don't hold (for example "what did the courier cost us?") can still reach the "not sure which" message. A longer list helps; a better answer is for that message to say what the data can do and also that it holds no other figures.
+- **Still open.** The out-of-scope check is a keyword list, so a differently worded question about something the files do not hold can still get the "not sure which" message.
 
-### Also found in run 1, fixed
-
-- **Q5** ("status and shipping method for order 10409"): the lookup of a cancelled order left out the shipping method. `facts.py` now says "The order was placed with express shipping."
-- **Q8** ("How many return requests were recorded in October 2026?"): refused as unclear. The count branch only matched the word "returns", not "return requests". One pattern was widened.
-
-Only these small fixes were made. After them: `python -m pytest -q` gives 74 passed, and the 30-question set scores 30 of 30 with no model (`tests/test_eval.py` checks this on every run).
+Only small fixes were made. After them the 30-question set scores 30 of 30 with no model, and `tests/test_eval.py` checks this on every run (the full suite is now 78 passed, including the Part D tests).
 
 ## Experiment: can similarity search find the right evidence?
 

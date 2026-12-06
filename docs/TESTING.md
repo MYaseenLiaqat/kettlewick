@@ -2,7 +2,7 @@
 
 Run: `python -m pytest -q` (no key, no network; the model is a mock).
 
-## Seven example questions (ASSIGNMENT.md)
+## Seven example questions (from the assignment)
 
 Expected values were worked out from the CSVs and policy files, not from the service. "Auto" is the pytest
 test that asserts it; "Manual" is a request made to the running service on 2026-12-06 (see Results).
@@ -32,21 +32,29 @@ test that asserts it; "Manual" is a request made to the running service on 2026-
 | Provider failure / no key | `test_provider_failure_falls_back_to_verified_template`, `test_service_starts_and_answers_with_no_key` |
 | Input validation, default audience | `test_bad_request_is_rejected`, `test_default_audience_is_agent` |
 
-## Results (2026-12-06)
+## Results
 
-- `python -m pytest -q` in the project: **74 passed, 1 warning** (Starlette deprecation notice). This includes `test_manual_check_page_is_served_and_self_contained` and the five tests in `tests/test_eval.py` (Part C; evaluation results are in `eval/RESULTS.md`).
-- Same command in a copy of the project made without `.env` (new virtualenv, `pip install -r requirements.txt`): **70 passed** before I removed two redundant tests; I did not re-run the copy after that removal.
-- Mutation checks: with the grounding check switched off, 8 tests failed (earlier version of the suite). With the Yes/No gate bypassed, `test_model_cannot_flip_a_yes_no_policy_decision` failed and the rest passed.
-- Startup check in that copy (no `.env`, no key): `python run.py` started; `GET /health` returned `{"ok":true,"today":"2026-11-30","orders":528,"model":"none"}`.
-- Manual: all seven example questions sent to that running copy. Statuses were answered, answered, answered, answered, answered, refused, needs_clarification, as expected. The returned ids, dates and counts matched the expected values above; the answer for 10452 said No with last day 2026-11-26.
-- Manual, live model (real `.env`, key not displayed): `openai/gpt-oss-20b` reworded the 10515 lookup and the September count; the 10495 return question and the ticket summary used the template (not sent to the model), as designed.
+**Latest run (2026-12-07, after the final cleanup)**
 
-- Manual-check page: `python run.py` then `GET /` returned 200 text/html and `/ask` answered "Where is order 10515?" (this run had the real `.env`, so the lookup used the live model). The page's JavaScript passed `node --check`.
+- `python -m pytest -q` in the project: **78 passed, 1 warning** (a Starlette deprecation notice). That includes the service tests, the manual-check page test, the five tests in `tests/test_eval.py` (Part C) and the four tests in `tests/test_review_support_bot.py` (Part D).
+- Same command in a copy of the project made without `.env` (every tracked and new file except `.env`; the same installed Python packages, not a new virtual environment): **78 passed, 1 warning**.
+- Startup check in that copy, started on port 8011 with no `.env` and `GROQ_API_KEY` removed from the environment: `GET /health` returned `{"ok": true, "today": "2026-11-30", "orders": 528, "model": "none"}`, `GET /` returned 200 `text/html`, and all seven example questions returned the expected status (answered x5, refused, needs_clarification).
+- Port 8000 was already in use by a server started earlier, so I did not use it and did not stop it. That server is still running older code.
+
+**What "no key" means here.** The tests never call Groq. They either pass a mock provider into the app or choose `LLM_PROVIDER=none`, and `test_service_starts_and_answers_with_no_key` starts the app without a key. The model-facing checks use fake models that try to invent a fact, drop a fact or flip a Yes/No. The Part C offline run and the Part D tests also need no key and no network.
+
+**Earlier checks (2026-12-06, on earlier versions of the code)**
+
+- With the grounding check switched off, 8 tests failed. With the Yes/No gate bypassed, `test_model_cannot_flip_a_yes_no_policy_decision` failed and the rest passed.
+- All seven example questions were sent to a running copy with no key; the ids, dates and counts matched the expected values above (10452: No, last day 2026-11-26).
+- With the real key (never displayed), `openai/gpt-oss-20b` reworded the 10515 lookup and the September count; the 10495 return question and the ticket summary used the template, as designed.
+- The manual-check page's JavaScript passed `node --check`, and `GET /` returned 200.
+- Part C: the 30-question set scored 24 of 30 before six small fixes and 30 of 30 offline after them (`eval/RESULTS.md`; 13 live Groq calls in total).
+- Part D: the new tests failed on the original `support_bot.py` and pass on the fixed one (`review/REVIEW.md`).
 
 ## Not tested
 
 - The manual-check page was not driven in a browser: clicking Ask, saving to localStorage, editing review fields, the JSON download and Clear history are untested.
-
-- The live Groq call is not covered by automated tests. Only the manual runs above.
+- The live Groq call is not covered by automated tests. Only the manual runs above and the Part C runs.
 - The 10-second timeout and rate-limit (429) behaviour were not exercised live; the mock covers "provider raised an error".
 - Zero data retention in the owner's Groq account was not checked.
