@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kettlewick Copilot - manual check</title>
+<style>
+  body { font: 15px/1.4 system-ui, sans-serif; max-width: 920px; margin: 1.5rem auto; padding: 0 1rem; color: #1b1b1b; }
+  h1 { font-size: 1.3rem; } h2 { font-size: 1.05rem; margin: 1.2rem 0 .4rem; }
+  textarea { width: 100%; box-sizing: border-box; font: inherit; padding: .4rem; }
+  button { font: inherit; padding: .35rem .9rem; margin-right: .4rem; cursor: pointer; }
+  .box { border: 1px solid #bbb; border-radius: 4px; padding: .6rem; background: #fafafa; white-space: pre-wrap; overflow-wrap: anywhere; }
+  pre.box { font: 13px/1.35 ui-monospace, Consolas, monospace; max-height: 260px; overflow: auto; }
+  .status { font-weight: 600; } .answered { color: #146c2e; } .refused { color: #a12622; } .needs_clarification { color: #8a5a00; }
+  .entry { border: 1px solid #bbb; border-radius: 4px; padding: .6rem; margin: .6rem 0; }
+  .entry.correct { border-color: #146c2e; } .entry.mismatch { border-color: #a12622; }
+  .meta { color: #555; font-size: 13px; } label { display: block; margin-top: .4rem; font-size: 13px; color: #333; }
+  details { margin-top: .4rem; } .note { color: #555; font-size: 13px; }
+</style>
+</head>
+<body>
+<h1>Kettlewick Support Copilot: manual check</h1>
+<p class="note">Local use only. Review history is saved in this browser; expected answers and notes are never sent to the API.</p>
+
+<textarea id="q" rows="3" maxlength="2000" placeholder="Type a question"></textarea>
+<p><button id="ask">Ask</button><span id="busy" class="note"></span></p>
+
+<h2>Response</h2>
+<div class="box"><div>Status: <span id="status" class="status">-</span></div><div id="answer"></div></div>
+
+<h2>Method and evidence</h2>
+<div class="box" id="method">-</div>
+<pre class="box" id="evidence"></pre>
+
+<h2>Review history</h2>
+<p><button id="download">Download JSON</button><button id="clear">Clear history</button><span id="count" class="note"></span></p>
+<div id="history"></div>
+
+<script>
+"use strict";
+const KEY = "kettlewick-review-history-v1";
+const VERDICTS = [["unchecked", "Unchecked"], ["correct", "Correct"], ["mismatch", "Mismatch"]];
+const $ = (id) => document.getElementById(id);
+
+let history = [];
+try { history = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { history = []; }
+if (!Array.isArray(history)) history = [];
+
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(history)); }
+  catch (e) { alert("Could not save history in this browser (storage full or blocked). Download the JSON now."); }
+}
+
+function show(r) {
+  const s = $("status");
+  s.textContent = r.status; s.className = "status " + r.status;
+  $("answer").textContent = r.answer;
+  $("method").textContent = "Method: " + r.method;
+  $("evidence").textContent = JSON.stringify(r.evidence, null, 2);
+}
+
+// Everything from the API is inserted with textContent, never as HTML.
+function render() {
+  const root = $("history");
+  root.replaceChildren();
+  $("count").textContent = history.length + " entries";
+  history.forEach((h) => {
+    const box = document.createElement("div");
+    box.className = "entry " + h.verdict;
+    const add = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; box.appendChild(e); return e; };
+    add("div", h.time + "  |  status: " + h.status, "meta");
+    add("div", "Q: " + h.question);
+    add("div", "A: " + h.answer);
+    const d = document.createElement("details");
+    const sm = document.createElement("summary"); sm.textContent = "Method and evidence"; d.appendChild(sm);
+    const m = document.createElement("div"); m.textContent = "Method: " + h.method; d.appendChild(m);
+    const p = document.createElement("pre"); p.className = "box"; p.textContent = JSON.stringify(h.evidence, null, 2); d.appendChild(p);
+    d.addEventListener("click", (ev) => ev.stopPropagation());
+    box.appendChild(d);
+
+    const l1 = document.createElement("label"); l1.textContent = "Expected answer (your independent check)";
+    const exp = document.createElement("textarea"); exp.rows = 2; exp.value = h.expected;
+    exp.addEventListener("input", () => { h.expected = exp.value; save(); });
+    l1.appendChild(exp); box.appendChild(l1);
+
+    const l2 = document.createElement("label"); l2.textContent = "Review notes";
+    const notes = document.createElement("textarea"); notes.rows = 2; notes.value = h.notes;
+    notes.addEventListener("input", () => { h.notes = notes.value; save(); });
+    l2.appendChild(notes); box.appendChild(l2);
+
+    const l3 = document.createElement("label"); l3.textContent = "Result: ";
+    const sel = document.createElement("select");
+    VERDICTS.forEach(([v, t]) => { const o = document.createElement("option"); o.value = v; o.textContent = t; if (v === h.verdict) o.selected = true; sel.appendChild(o); });
+    sel.addEventListener("change", () => { h.verdict = sel.value; box.className = "entry " + h.verdict; save(); });
+    l3.appendChild(sel); box.appendChild(l3);
+    root.appendChild(box);
+  });
+}
+
+async function ask() {
+  const question = $("q").value.trim();
+  if (!question) return;
+  $("ask").disabled = true; $("busy").textContent = " asking...";
+  try {
+    const res = await fetch("/ask", {            // only the question is sent
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question: question })
+    });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const r = await res.json();
+    show(r);
+    history.unshift({ id: Date.now() + "-" + Math.random().toString(36).slice(2, 7), time: new Date().toISOString(),
+      question: question, status: r.status, answer: r.answer, method: r.method, evidence: r.evidence,
+      expected: "", notes: "", verdict: "unchecked" });
+    save(); render();
+  } catch (e) {
+    $("status").textContent = "error"; $("status").className = "status refused";
+    $("answer").textContent = "Request failed: " + e.message + ". Nothing was added to the history.";
+  } finally { $("ask").disabled = false; $("busy").textContent = ""; }
+}
+
+$("ask").addEventListener("click", ask);
+$("q").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) ask(); });
+$("download").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(history, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "review-history.json";
+  document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(a.href);
+});
+$("clear").addEventListener("click", () => {
+  if (history.length && confirm("Delete all " + history.length + " history entries from this browser? Download the JSON first if you need it.")) {
+    history = []; save(); render();
+  }
+});
+render();
+</script>
+</body>
+</html>

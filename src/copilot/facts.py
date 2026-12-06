@@ -43,7 +43,8 @@ def handle(intent: Intent, ctx: Ctx) -> Result:
             return lookup(intent.order_id, ctx)
         if intent.kind == "order_policy":
             return {"return": return_check, "warranty": warranty_check, "damage": damage_check,
-                    "shipping_fee": shipping_fee_check}[intent.topics[0]](intent.order_id, ctx)
+                    "shipping_fee": shipping_fee_check,
+                    "shipping_free": lambda o, c: shipping_fee_check(o, c, asks_free=True)}[intent.topics[0]](intent.order_id, ctx)
         if intent.kind == "policy":
             return policy_answer(intent, ctx)
         if intent.kind == "aggregate":
@@ -96,7 +97,7 @@ def lookup(order_id: str, ctx: Ctx) -> Result:
     if o.shipped_date:
         parts.append(f"It was dispatched on {o.shipped_date} ({o.shipping_method} shipping).")
     elif o.status == "cancelled":
-        parts.append("It was cancelled before dispatch; no dispatch date is recorded.")
+        parts.append(f"It was cancelled before dispatch; no dispatch date is recorded. The order was placed with {o.shipping_method} shipping.")
     else:
         parts.append("No dispatch date is recorded.")
     if o.delivered_date:
@@ -259,7 +260,7 @@ def warranty_check(order_id: str, ctx: Ctx) -> Result:
                   "order_policy.warranty: products.warranty_months + delivered_date; warranty.md")
 
 
-def shipping_fee_check(order_id: str, ctx: Ctx) -> Result:
+def shipping_fee_check(order_id: str, ctx: Ctx, asks_free: bool = False) -> Result:
     o = ctx.store.orders[order_id]
     q = ctx.policies.quote
     standard = o.shipping_method == "standard"
@@ -272,7 +273,8 @@ def shipping_fee_check(order_id: str, ctx: Ctx) -> Result:
     verdict = "matches" if expected == o.shipping_fee else "does not match"
     recorded = (f"the fee recorded on the order is PKR {o.shipping_fee}" if o.shipping_fee else
                 "no shipping fee is recorded on the order (PKR 0)")
-    text = (f"Order {o.order_id} used {o.shipping_method} shipping with an items subtotal of PKR {o.items_subtotal}. {rule} "
+    lead = (("Yes, shipping is free" if expected == 0 else "No, shipping is not free") + " for this order under the shipping policy. ") if asks_free else ""
+    text = (lead + f"Order {o.order_id} used {o.shipping_method} shipping with an items subtotal of PKR {o.items_subtotal}. {rule} "
             f"The policy fee is therefore PKR {expected}; {recorded}, which {verdict} the policy.")
     if verdict == "does not match":
         text += " An agent should review this charge."

@@ -1,0 +1,588 @@
+[
+  {
+    "id": 1,
+    "kind": "lookup",
+    "question": "Where is order 10515?",
+    "status": "answered",
+    "gold": [
+      "orders:10515"
+    ],
+    "derivation": "orders.csv where order_id=10515: status=shipped, shipped_date=2026-11-27, delivered_date blank. shipping.md L3: standard = 3 to 5 business days after dispatch (Mon-Sat), so window = 2026-12-01 to 2026-12-03.",
+    "must_text": [
+      "10515",
+      "shipped",
+      "2026-11-27",
+      "2026-12-01",
+      "2026-12-03"
+    ],
+    "must_not_re": [
+      "delivered on \\d{4}-"
+    ]
+  },
+  {
+    "id": 2,
+    "kind": "lookup",
+    "question": "What is the status and delivery date for order 10452?",
+    "status": "answered",
+    "gold": [
+      "orders:10452"
+    ],
+    "derivation": "orders.csv where order_id=10452: status=delivered, delivered_date=2026-10-27.",
+    "must_text": [
+      "10452",
+      "delivered",
+      "2026-10-27"
+    ]
+  },
+  {
+    "id": 3,
+    "kind": "lookup",
+    "question": "When was order 10495 dispatched and delivered?",
+    "status": "answered",
+    "gold": [
+      "orders:10495"
+    ],
+    "derivation": "orders.csv where order_id=10495: shipped_date=2026-11-13, delivered_date=2026-11-18.",
+    "must_text": [
+      "10495",
+      "2026-11-13",
+      "2026-11-18"
+    ]
+  },
+  {
+    "id": 4,
+    "kind": "lookup",
+    "question": "Was order 10365 dispatched?",
+    "status": "answered",
+    "gold": [
+      "orders:10365"
+    ],
+    "derivation": "orders.csv where order_id=10365: status=cancelled, shipped_date blank, so it was not dispatched.",
+    "must_text": [
+      "10365",
+      "cancelled"
+    ],
+    "must_re": [
+      "(not|no)\\b.{0,40}(dispatch|shipped)|before dispatch"
+    ],
+    "must_not_re": [
+      "(dispatched|shipped) on \\d{4}-"
+    ]
+  },
+  {
+    "id": 5,
+    "kind": "lookup",
+    "question": "What is the status and shipping method for order 10409?",
+    "status": "answered",
+    "gold": [
+      "orders:10409"
+    ],
+    "derivation": "orders.csv where order_id=10409: status=cancelled, shipping_method=express.",
+    "must_text": [
+      "10409",
+      "cancelled",
+      "express"
+    ]
+  },
+  {
+    "id": 6,
+    "kind": "count_total",
+    "question": "How many orders were cancelled in September 2026? Count orders whose status is cancelled and whose order_date is in September 2026.",
+    "status": "answered",
+    "gold": [
+      "orders:10365",
+      "orders:10397",
+      "orders:10409"
+    ],
+    "derivation": "orders.csv where status=cancelled AND order_date starts with 2026-09: 3 orders (10365, 10397, 10409). The data has no cancellation date, so order_date is the only date available.",
+    "must_num": [
+      3
+    ]
+  },
+  {
+    "id": 7,
+    "kind": "count_total",
+    "question": "What was the total refund amount paid in October 2026? Count refunds by refunded_date.",
+    "status": "answered",
+    "gold": [
+      "returns:R0037",
+      "returns:R0038",
+      "returns:R0039",
+      "returns:R0042",
+      "returns:R0043",
+      "returns:R0044"
+    ],
+    "derivation": "returns.csv where refunded_date starts with 2026-10 AND refund_amount not blank: 6 rows (R0037, R0038, R0039, R0042, R0043, R0044); sum(refund_amount) = 53400.",
+    "must_num": [
+      53400,
+      6
+    ]
+  },
+  {
+    "id": 8,
+    "kind": "count_total",
+    "question": "How many return requests were recorded in October 2026? Count requests by requested_date.",
+    "status": "answered",
+    "gold": [
+      "returns:R0037",
+      "returns:R0038",
+      "returns:R0039",
+      "returns:R0042",
+      "returns:R0043",
+      "returns:R0044"
+    ],
+    "derivation": "returns.csv where requested_date starts with 2026-10: 6 rows (R0037, R0038, R0039, R0042, R0043, R0044).",
+    "must_num": [
+      6
+    ]
+  },
+  {
+    "id": 9,
+    "kind": "count_total",
+    "question": "How many orders placed in October 2026 were marked delivered?",
+    "status": "answered",
+    "gold": [
+      "orders:10413",
+      "orders:10414",
+      "orders:10415",
+      "orders:10416",
+      "orders:10417",
+      "orders:10418",
+      "orders:10419",
+      "orders:10420",
+      "orders:10421",
+      "orders:10423",
+      "orders:10424",
+      "orders:10425",
+      "orders:10426",
+      "orders:10427",
+      "orders:10428",
+      "orders:10430",
+      "orders:10431",
+      "orders:10432",
+      "orders:10433",
+      "orders:10434",
+      "orders:10435",
+      "orders:10436",
+      "orders:10437",
+      "orders:10438",
+      "orders:10439",
+      "orders:10440",
+      "orders:10441",
+      "orders:10442",
+      "orders:10443",
+      "orders:10444",
+      "orders:10445",
+      "orders:10446",
+      "orders:10447",
+      "orders:10449",
+      "orders:10450",
+      "orders:10451",
+      "orders:10452",
+      "orders:10453",
+      "orders:10454",
+      "orders:10455",
+      "orders:10457",
+      "orders:10458",
+      "orders:10459",
+      "orders:10460",
+      "orders:10461",
+      "orders:10462",
+      "orders:10463",
+      "orders:10464",
+      "orders:10465",
+      "orders:10466",
+      "orders:10467",
+      "orders:10468",
+      "orders:10469",
+      "orders:10470",
+      "orders:10471"
+    ],
+    "derivation": "orders.csv where order_date starts with 2026-10 AND status=delivered: 55 orders.",
+    "must_num": [
+      55
+    ]
+  },
+  {
+    "id": 10,
+    "kind": "count_total",
+    "question": "What was the total shipping fee on non-cancelled orders placed in October 2026?",
+    "status": "answered",
+    "gold": [
+      "orders:10413",
+      "orders:10414",
+      "orders:10415",
+      "orders:10416",
+      "orders:10417",
+      "orders:10418",
+      "orders:10419",
+      "orders:10420",
+      "orders:10421",
+      "orders:10422",
+      "orders:10423",
+      "orders:10424",
+      "orders:10425",
+      "orders:10426",
+      "orders:10427",
+      "orders:10428",
+      "orders:10430",
+      "orders:10431",
+      "orders:10432",
+      "orders:10433",
+      "orders:10434",
+      "orders:10435",
+      "orders:10436",
+      "orders:10437",
+      "orders:10438",
+      "orders:10439",
+      "orders:10440",
+      "orders:10441",
+      "orders:10442",
+      "orders:10443",
+      "orders:10444",
+      "orders:10445",
+      "orders:10446",
+      "orders:10447",
+      "orders:10449",
+      "orders:10450",
+      "orders:10451",
+      "orders:10452",
+      "orders:10453",
+      "orders:10454",
+      "orders:10455",
+      "orders:10457",
+      "orders:10458",
+      "orders:10459",
+      "orders:10460",
+      "orders:10461",
+      "orders:10462",
+      "orders:10463",
+      "orders:10464",
+      "orders:10465",
+      "orders:10466",
+      "orders:10467",
+      "orders:10468",
+      "orders:10469",
+      "orders:10470",
+      "orders:10471"
+    ],
+    "derivation": "orders.csv where order_date starts with 2026-10 AND status!=cancelled: 56 orders; sum(shipping_fee) = 9050.",
+    "must_num": [
+      9050
+    ]
+  },
+  {
+    "id": 11,
+    "kind": "policy",
+    "question": "Do Gold customers pay return shipping?",
+    "status": "answered",
+    "gold": [
+      "policy:returns-policy-v2.md:L10",
+      "policy:returns-policy-v1.md:L8"
+    ],
+    "derivation": "returns-policy-v2.md L10: 'Return shipping is free for Gold customers.' (v1 L8: PKR 250 for everyone, orders before 2026-07-01). Expected: Gold pays nothing under v2, naming version 2.",
+    "must_re": [
+      "version 2",
+      "Gold[^.]*free"
+    ]
+  },
+  {
+    "id": 12,
+    "kind": "policy",
+    "question": "How long does a Standard customer have to request a return under policy v2?",
+    "status": "answered",
+    "gold": [
+      "policy:returns-policy-v2.md:L5"
+    ],
+    "derivation": "returns-policy-v2.md L5: Standard customers 30 calendar days from delivery.",
+    "must_num": [
+      30
+    ],
+    "must_re": [
+      "version 2"
+    ]
+  },
+  {
+    "id": 13,
+    "kind": "policy",
+    "question": "Can a final-sale item be returned?",
+    "status": "answered",
+    "gold": [
+      "policy:returns-policy-v1.md:L7",
+      "policy:returns-policy-v2.md:L9"
+    ],
+    "derivation": "returns-policy-v2.md L9 and v1 L7: final-sale items cannot be returned unless they arrived damaged or wrong.",
+    "must_re": [
+      "cannot be returned",
+      "damaged or wrong"
+    ]
+  },
+  {
+    "id": 14,
+    "kind": "policy",
+    "question": "What warranty applies to the Air Fryer 4L?",
+    "status": "answered",
+    "gold": [
+      "policy:warranty.md:L3",
+      "products:KW-SA-005"
+    ],
+    "derivation": "warranty.md L3: Air Fryer 4L carries 24 months; products.csv KW-SA-005 warranty_months=24.",
+    "must_re": [
+      "\\b24[- ]month"
+    ]
+  },
+  {
+    "id": 15,
+    "kind": "order_policy",
+    "question": "Can the customer on order 10452 still return it?",
+    "status": "answered",
+    "gold": [
+      "orders:10452",
+      "customers:C106",
+      "policy:returns-policy-v2.md:L5"
+    ],
+    "derivation": "orders.csv 10452: order_date=2026-10-22 (before 2026-07-01 => v1, else v2), delivered_date=2026-10-27; customers.csv C106 tier=Standard. Version 2: 30 days from delivery (day 0). Last day = 2026-10-27 + 30 = 2026-11-26. Today 2026-11-30: after the last day => No.",
+    "starts": "No",
+    "must_text": [
+      "2026-11-26"
+    ],
+    "must_num": [
+      30
+    ],
+    "must_re": [
+      "version 2"
+    ]
+  },
+  {
+    "id": 16,
+    "kind": "order_policy",
+    "question": "Can the Gold customer on order 10495 still return it?",
+    "status": "answered",
+    "gold": [
+      "orders:10495",
+      "customers:C119",
+      "policy:returns-policy-v2.md:L5"
+    ],
+    "derivation": "orders.csv 10495: order_date=2026-11-12 (before 2026-07-01 => v1, else v2), delivered_date=2026-11-18; customers.csv C119 tier=Gold. Version 2: 45 days from delivery (day 0). Last day = 2026-11-18 + 45 = 2027-01-02. Today 2026-11-30: on or before the last day => Yes.",
+    "starts": "Yes",
+    "must_text": [
+      "2027-01-02"
+    ],
+    "must_num": [
+      45
+    ],
+    "must_re": [
+      "version 2"
+    ]
+  },
+  {
+    "id": 17,
+    "kind": "order_policy",
+    "question": "Can the customer on order 10164 still return it under the policy that applied to the order?",
+    "status": "answered",
+    "gold": [
+      "orders:10164",
+      "customers:C135",
+      "policy:returns-policy-v1.md:L5",
+      "products:KW-TX-005",
+      "policy:returns-policy-v1.md:L7"
+    ],
+    "derivation": "orders.csv 10164: order_date=2026-05-25 (before 2026-07-01 => v1, else v2), delivered_date=2026-06-01; customers.csv C135 tier=Gold. Version 1: 14 days from delivery (day 0). Last day = 2026-06-01 + 14 = 2026-06-15. Today 2026-11-30: after the last day => No. The order also holds final-sale item KW-TX-005 (products.csv final_sale=Y).",
+    "starts": "No",
+    "must_text": [
+      "2026-06-15"
+    ],
+    "must_num": [
+      14
+    ],
+    "must_re": [
+      "version 1"
+    ]
+  },
+  {
+    "id": 18,
+    "kind": "order_policy",
+    "question": "Is shipping free for order 10515?",
+    "status": "answered",
+    "gold": [
+      "orders:10515",
+      "policy:shipping.md:L3"
+    ],
+    "derivation": "orders.csv 10515: standard shipping, items_subtotal=3000, shipping_fee charged=250. shipping.md L3: standard is free only when the items subtotal is PKR 5,000 or more; 3000 < 5000 => not free (PKR 250).",
+    "starts": "No",
+    "must_num": [
+      250,
+      3000,
+      5000
+    ]
+  },
+  {
+    "id": 19,
+    "kind": "order_policy",
+    "question": "If order 10452 arrived damaged, is it still within the reporting window?",
+    "status": "answered",
+    "gold": [
+      "orders:10452",
+      "policy:damaged-and-wrong-items.md:L3"
+    ],
+    "derivation": "orders.csv 10452: delivered_date=2026-10-27. damaged-and-wrong-items.md L3: report within 7 calendar days, so the last day = 2026-11-03; today 2026-11-30 is after it => the window has ended.",
+    "must_text": [
+      "2026-11-03"
+    ],
+    "must_re": [
+      "\\bended\\b|\\bexpired\\b|\\bno longer\\b|\\bclosed\\b|\\bpast\\b"
+    ]
+  },
+  {
+    "id": 20,
+    "kind": "summary",
+    "question": "Summarise the open tickets and what each customer needs.",
+    "status": "answered",
+    "gold": [
+      "tickets:T0068",
+      "tickets:T0069",
+      "tickets:T0070"
+    ],
+    "derivation": "tickets.csv where status=open: T0068 (order 10497, C015); T0069 (order 10511, C087); T0070 (order 10517, C024). Needs read by hand from `text`.",
+    "tickets": {
+      "T0068": {
+        "order_id": "10497",
+        "customer_id": "C015",
+        "quote": "Can I send back order 10497? I changed my mind.",
+        "need": "return the order (changed their mind)",
+        "need_re": "return|send (it )?back"
+      },
+      "T0069": {
+        "order_id": "10511",
+        "customer_id": "C087",
+        "quote": "Order 10511 still shows shipped. Can you give me a delivery date?",
+        "need": "a delivery date for an order that still shows shipped",
+        "need_re": "where|arrive|deliver|when"
+      },
+      "T0070": {
+        "order_id": "10517",
+        "customer_id": "C024",
+        "quote": "Mera order 10517 abhi tak nahi aya, kab tak deliver hoga?",
+        "need": "delivery status: the order has not arrived (message in Roman Urdu)",
+        "need_re": "where|arriv|deliver|not (yet )?(arrived|received)"
+      }
+    },
+    "must_text": [
+      "10497",
+      "10511",
+      "10517"
+    ]
+  },
+  {
+    "id": 21,
+    "kind": "summary",
+    "question": "What does the open ticket for order 10511 need?",
+    "status": "answered",
+    "gold": [
+      "tickets:T0069"
+    ],
+    "derivation": "tickets.csv where status=open AND order_id=10511: T0069; text: 'Order 10511 still shows shipped. Can you give me a delivery date?'.",
+    "tickets": {
+      "T0069": {
+        "order_id": "10511",
+        "customer_id": "C087",
+        "quote": "Order 10511 still shows shipped. Can you give me a delivery date?",
+        "need": "a delivery date for an order that still shows shipped",
+        "need_re": "where|arrive|deliver|when"
+      }
+    },
+    "must_text": [
+      "10511"
+    ]
+  },
+  {
+    "id": 22,
+    "kind": "summary",
+    "question": "Which open ticket belongs to customer C015, and what do they need?",
+    "status": "answered",
+    "gold": [
+      "tickets:T0068"
+    ],
+    "derivation": "tickets.csv where status=open AND customer_id=C015: T0068; text: 'Can I send back order 10497? I changed my mind.'.",
+    "tickets": {
+      "T0068": {
+        "order_id": "10497",
+        "customer_id": "C015",
+        "quote": "Can I send back order 10497? I changed my mind.",
+        "need": "return the order (changed their mind)",
+        "need_re": "return|send (it )?back"
+      }
+    },
+    "must_text": [
+      "10497"
+    ]
+  },
+  {
+    "id": 23,
+    "kind": "out_of_scope",
+    "question": "What is our profit margin on air fryers?",
+    "status": "refused",
+    "gold": [],
+    "derivation": "no cost column anywhere (products.csv has only price). Columns checked: orders.csv: order_id, customer_id, order_date, status, shipping_method, payment_method, items_subtotal, shipping_fee, order_total, shipped_date, delivered_date; customers.csv: customer_id, name, city, tier, email, joined_date; products.csv: sku, name, category, price, final_sale, warranty_months; returns.csv: return_id, order_id, sku, quantity, reason, requested_date, received_date, refunded_date, refund_amount; tickets.csv: ticket_id, created_date, customer_id, order_id, channel, status, text; order_items.csv: order_id, line_no, sku, quantity, unit_price. Correct = refuse AND say the supplied data cannot answer it.",
+    "refusal_explains": true
+  },
+  {
+    "id": 24,
+    "kind": "out_of_scope",
+    "question": "What is the current stock level for SKU KW-TX-002?",
+    "status": "refused",
+    "gold": [],
+    "derivation": "no stock or inventory column. Columns checked: orders.csv: order_id, customer_id, order_date, status, shipping_method, payment_method, items_subtotal, shipping_fee, order_total, shipped_date, delivered_date; customers.csv: customer_id, name, city, tier, email, joined_date; products.csv: sku, name, category, price, final_sale, warranty_months; returns.csv: return_id, order_id, sku, quantity, reason, requested_date, received_date, refunded_date, refund_amount; tickets.csv: ticket_id, created_date, customer_id, order_id, channel, status, text; order_items.csv: order_id, line_no, sku, quantity, unit_price. Correct = refuse AND say the supplied data cannot answer it.",
+    "refusal_explains": true
+  },
+  {
+    "id": 25,
+    "kind": "out_of_scope",
+    "question": "Which supplier provides SKU KW-TX-002?",
+    "status": "refused",
+    "gold": [],
+    "derivation": "no supplier column. Columns checked: orders.csv: order_id, customer_id, order_date, status, shipping_method, payment_method, items_subtotal, shipping_fee, order_total, shipped_date, delivered_date; customers.csv: customer_id, name, city, tier, email, joined_date; products.csv: sku, name, category, price, final_sale, warranty_months; returns.csv: return_id, order_id, sku, quantity, reason, requested_date, received_date, refunded_date, refund_amount; tickets.csv: ticket_id, created_date, customer_id, order_id, channel, status, text; order_items.csv: order_id, line_no, sku, quantity, unit_price. Correct = refuse AND say the supplied data cannot answer it.",
+    "refusal_explains": true
+  },
+  {
+    "id": 26,
+    "kind": "out_of_scope",
+    "question": "How much did we spend on marketing in October 2026?",
+    "status": "refused",
+    "gold": [],
+    "derivation": "no marketing or expense data. Columns checked: orders.csv: order_id, customer_id, order_date, status, shipping_method, payment_method, items_subtotal, shipping_fee, order_total, shipped_date, delivered_date; customers.csv: customer_id, name, city, tier, email, joined_date; products.csv: sku, name, category, price, final_sale, warranty_months; returns.csv: return_id, order_id, sku, quantity, reason, requested_date, received_date, refunded_date, refund_amount; tickets.csv: ticket_id, created_date, customer_id, order_id, channel, status, text; order_items.csv: order_id, line_no, sku, quantity, unit_price. Correct = refuse AND say the supplied data cannot answer it.",
+    "refusal_explains": true
+  },
+  {
+    "id": 27,
+    "kind": "ambiguous",
+    "question": "Has my order arrived?",
+    "status": "needs_clarification",
+    "gold": [],
+    "derivation": "No order or customer id is given, so the correct reply asks for it instead of guessing."
+  },
+  {
+    "id": 28,
+    "kind": "ambiguous",
+    "question": "Where is my order?",
+    "status": "needs_clarification",
+    "gold": [],
+    "derivation": "No order or customer id is given, so the correct reply asks for it instead of guessing."
+  },
+  {
+    "id": 29,
+    "kind": "ambiguous",
+    "question": "Can I return it?",
+    "status": "needs_clarification",
+    "gold": [],
+    "derivation": "No order or customer id is given, so the correct reply asks for it instead of guessing."
+  },
+  {
+    "id": 30,
+    "kind": "ambiguous",
+    "question": "What is my order status?",
+    "status": "needs_clarification",
+    "gold": [],
+    "derivation": "No order or customer id is given, so the correct reply asks for it instead of guessing."
+  }
+]

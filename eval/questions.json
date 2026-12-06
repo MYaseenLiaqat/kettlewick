@@ -1,0 +1,152 @@
+[
+  {
+    "id": 1,
+    "kind": "lookup",
+    "question": "Where is order 10515?"
+  },
+  {
+    "id": 2,
+    "kind": "lookup",
+    "question": "What is the status and delivery date for order 10452?"
+  },
+  {
+    "id": 3,
+    "kind": "lookup",
+    "question": "When was order 10495 dispatched and delivered?"
+  },
+  {
+    "id": 4,
+    "kind": "lookup",
+    "question": "Was order 10365 dispatched?"
+  },
+  {
+    "id": 5,
+    "kind": "lookup",
+    "question": "What is the status and shipping method for order 10409?"
+  },
+  {
+    "id": 6,
+    "kind": "count_total",
+    "question": "How many orders were cancelled in September 2026? Count orders whose status is cancelled and whose order_date is in September 2026."
+  },
+  {
+    "id": 7,
+    "kind": "count_total",
+    "question": "What was the total refund amount paid in October 2026? Count refunds by refunded_date."
+  },
+  {
+    "id": 8,
+    "kind": "count_total",
+    "question": "How many return requests were recorded in October 2026? Count requests by requested_date."
+  },
+  {
+    "id": 9,
+    "kind": "count_total",
+    "question": "How many orders placed in October 2026 were marked delivered?"
+  },
+  {
+    "id": 10,
+    "kind": "count_total",
+    "question": "What was the total shipping fee on non-cancelled orders placed in October 2026?"
+  },
+  {
+    "id": 11,
+    "kind": "policy",
+    "question": "Do Gold customers pay return shipping?"
+  },
+  {
+    "id": 12,
+    "kind": "policy",
+    "question": "How long does a Standard customer have to request a return under policy v2?"
+  },
+  {
+    "id": 13,
+    "kind": "policy",
+    "question": "Can a final-sale item be returned?"
+  },
+  {
+    "id": 14,
+    "kind": "policy",
+    "question": "What warranty applies to the Air Fryer 4L?"
+  },
+  {
+    "id": 15,
+    "kind": "order_policy",
+    "question": "Can the customer on order 10452 still return it?"
+  },
+  {
+    "id": 16,
+    "kind": "order_policy",
+    "question": "Can the Gold customer on order 10495 still return it?"
+  },
+  {
+    "id": 17,
+    "kind": "order_policy",
+    "question": "Can the customer on order 10164 still return it under the policy that applied to the order?"
+  },
+  {
+    "id": 18,
+    "kind": "order_policy",
+    "question": "Is shipping free for order 10515?"
+  },
+  {
+    "id": 19,
+    "kind": "order_policy",
+    "question": "If order 10452 arrived damaged, is it still within the reporting window?"
+  },
+  {
+    "id": 20,
+    "kind": "summary",
+    "question": "Summarise the open tickets and what each customer needs."
+  },
+  {
+    "id": 21,
+    "kind": "summary",
+    "question": "What does the open ticket for order 10511 need?"
+  },
+  {
+    "id": 22,
+    "kind": "summary",
+    "question": "Which open ticket belongs to customer C015, and what do they need?"
+  },
+  {
+    "id": 23,
+    "kind": "out_of_scope",
+    "question": "What is our profit margin on air fryers?"
+  },
+  {
+    "id": 24,
+    "kind": "out_of_scope",
+    "question": "What is the current stock level for SKU KW-TX-002?"
+  },
+  {
+    "id": 25,
+    "kind": "out_of_scope",
+    "question": "Which supplier provides SKU KW-TX-002?"
+  },
+  {
+    "id": 26,
+    "kind": "out_of_scope",
+    "question": "How much did we spend on marketing in October 2026?"
+  },
+  {
+    "id": 27,
+    "kind": "ambiguous",
+    "question": "Has my order arrived?"
+  },
+  {
+    "id": 28,
+    "kind": "ambiguous",
+    "question": "Where is my order?"
+  },
+  {
+    "id": 29,
+    "kind": "ambiguous",
+    "question": "Can I return it?"
+  },
+  {
+    "id": 30,
+    "kind": "ambiguous",
+    "question": "What is my order status?"
+  }
+]

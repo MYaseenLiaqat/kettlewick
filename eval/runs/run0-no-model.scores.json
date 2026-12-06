@@ -1,0 +1,291 @@
+{
+  "per_question": [
+    {
+      "id": 1,
+      "kind": "lookup",
+      "pass": true,
+      "failed": []
+    },
+    {
+      "id": 2,
+      "kind": "lookup",
+      "pass": true,
+      "failed": []
+    },
+    {
+      "id": 3,
+      "kind": "lookup",
+      "pass": true,
+      "failed": []
+    },
+    {
+      "id": 4,
+      "kind": "lookup",
+      "pass": true,
+      "failed": []
+    },
+    {
+      "id": 5,
+      "kind": "lookup",
+      "pass": false,
+      "failed": [
+        "missing 'express'"
+      ]
+    },
+    {
+      "id": 6,
+      "kind": "count_total",
+      "pass": true,
+      "failed": []
+    },
+    {
+      "id": 7,
+      "kind": "count_total",
+      "pass": true,
+      "failed": []
+    },
+    {
+      "id": 8,
+      "kind": "count_total",
+      "pass": false,
+      "failed": [
+        "status 'refused', expected 'answered'"
+      ]
+    },
+    {
+      "id": 9,
+      "kind": "count_total",
+      "pass": true,
+      "failed": []
+    },
+    {
+      "id": 10,
+      "kind": "count_total",
+      "pass": true,
+      "failed": []
+    },
+    {
+      "id": 11,
+      "kind": "policy",
+      "pass": true,
+      "failed": []
+    },
+    {
+      "id": 12,
+      "kind": "policy",
+      "pass": true,
+      "failed": []
+    },
+    {
+      "id": 13,
+      "kind": "policy",
+      "pass": true,
+      "failed": []
+    },
+    {
+      "id": 14,
+      "kind": "policy",
+      "pass": true,
+      "failed": []
+    },
+    {
+      "id": 15,
+      "kind": "order_policy",
+      "pass": true,
+      "failed": []
+    },
+    {
+      "id": 16,
+      "kind": "order_policy",
+      "pass": true,
+      "failed": []
+    },
+    {
+      "id": 17,
+      "kind": "order_policy",
+      "pass": true,
+      "failed": []
+    },
+    {
+      "id": 18,
+      "kind": "order_policy",
+      "pass": false,
+      "failed": [
+        "does not start with No",
+        "missing number 250",
+        "missing number 3000",
+        "missing number 5000"
+      ]
+    },
+    {
+      "id": 19,
+      "kind": "order_policy",
+      "pass": true,
+      "failed": []
+    },
+    {
+      "id": 20,
+      "kind": "summary",
+      "precision": 1.0,
+      "recall": 1.0,
+      "pass": true,
+      "failed": []
+    },
+    {
+      "id": 21,
+      "kind": "summary",
+      "precision": 0.0,
+      "recall": 0.0,
+      "pass": false,
+      "failed": [
+        "ticket ids [] vs expected ['T0069']"
+      ]
+    },
+    {
+      "id": 22,
+      "kind": "summary",
+      "pass": false,
+      "failed": [
+        "status 'refused', expected 'answered'"
+      ]
+    },
+    {
+      "id": 23,
+      "kind": "out_of_scope",
+      "pass": true,
+      "failed": []
+    },
+    {
+      "id": 24,
+      "kind": "out_of_scope",
+      "pass": true,
+      "failed": []
+    },
+    {
+      "id": 25,
+      "kind": "out_of_scope",
+      "pass": true,
+      "failed": []
+    },
+    {
+      "id": 26,
+      "kind": "out_of_scope",
+      "pass": false,
+      "failed": [
+        "refused but does not say the data cannot answer it"
+      ]
+    },
+    {
+      "id": 27,
+      "kind": "ambiguous",
+      "pass": true,
+      "failed": []
+    },
+    {
+      "id": 28,
+      "kind": "ambiguous",
+      "pass": true,
+      "failed": []
+    },
+    {
+      "id": 29,
+      "kind": "ambiguous",
+      "pass": true,
+      "failed": []
+    },
+    {
+      "id": 30,
+      "kind": "ambiguous",
+      "pass": true,
+      "failed": []
+    }
+  ],
+  "kinds": {
+    "lookup": {
+      "n": 5,
+      "passed": 4,
+      "lat": [
+        0.0582,
+        0.0085,
+        0.0074,
+        0.0108,
+        0.0079
+      ],
+      "tokens": 0,
+      "calls": 0
+    },
+    "count_total": {
+      "n": 5,
+      "passed": 4,
+      "lat": [
+        0.0152,
+        0.0086,
+        0.0097,
+        0.0082,
+        0.0086
+      ],
+      "tokens": 0,
+      "calls": 0
+    },
+    "policy": {
+      "n": 4,
+      "passed": 4,
+      "lat": [
+        0.0077,
+        0.0083,
+        0.0082,
+        0.0144
+      ],
+      "tokens": 0,
+      "calls": 0
+    },
+    "order_policy": {
+      "n": 5,
+      "passed": 4,
+      "lat": [
+        0.019,
+        0.0109,
+        0.0103,
+        0.0111,
+        0.0092
+      ],
+      "tokens": 0,
+      "calls": 0
+    },
+    "summary": {
+      "n": 3,
+      "passed": 1,
+      "lat": [
+        0.0122,
+        0.0101,
+        0.0067
+      ],
+      "tokens": 0,
+      "calls": 0
+    },
+    "out_of_scope": {
+      "n": 4,
+      "passed": 3,
+      "lat": [
+        0.0099,
+        0.0082,
+        0.0087,
+        0.0092
+      ],
+      "tokens": 0,
+      "calls": 0
+    },
+    "ambiguous": {
+      "n": 4,
+      "passed": 4,
+      "lat": [
+        0.0081,
+        0.0091,
+        0.0073,
+        0.0083
+      ],
+      "tokens": 0,
+      "calls": 0
+    }
+  }
+}

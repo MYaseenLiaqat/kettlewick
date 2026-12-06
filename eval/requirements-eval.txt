@@ -1,0 +1,3 @@
+# Optional: only for eval/retrieval_experiment.py. Not needed by the service or its tests.
+fastembed>=0.3
+numpy

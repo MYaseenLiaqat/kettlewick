@@ -1,0 +1,417 @@
+[
+  {
+    "id": 1,
+    "kind": "lookup",
+    "gold_size": 1,
+    "rag8_recall": 0.0,
+    "rag20_recall": 0.0,
+    "rag8_all": false,
+    "rag20_all": false,
+    "rag8_precision": 0.0,
+    "rag8_missing": [
+      "orders:10515"
+    ],
+    "partb_recall": 1.0,
+    "partb_all": true,
+    "partb_precision": 0.3333333333333333,
+    "partb_keys": 3,
+    "partb_missing": []
+  },
+  {
+    "id": 2,
+    "kind": "lookup",
+    "gold_size": 1,
+    "rag8_recall": 1.0,
+    "rag20_recall": 1.0,
+    "rag8_all": true,
+    "rag20_all": true,
+    "rag8_precision": 0.125,
+    "rag8_missing": [],
+    "partb_recall": 1.0,
+    "partb_all": true,
+    "partb_precision": 1.0,
+    "partb_keys": 1,
+    "partb_missing": []
+  },
+  {
+    "id": 3,
+    "kind": "lookup",
+    "gold_size": 1,
+    "rag8_recall": 0.0,
+    "rag20_recall": 1.0,
+    "rag8_all": false,
+    "rag20_all": true,
+    "rag8_precision": 0.0,
+    "rag8_missing": [
+      "orders:10495"
+    ],
+    "partb_recall": 1.0,
+    "partb_all": true,
+    "partb_precision": 1.0,
+    "partb_keys": 1,
+    "partb_missing": []
+  },
+  {
+    "id": 4,
+    "kind": "lookup",
+    "gold_size": 1,
+    "rag8_recall": 0.0,
+    "rag20_recall": 0.0,
+    "rag8_all": false,
+    "rag20_all": false,
+    "rag8_precision": 0.0,
+    "rag8_missing": [
+      "orders:10365"
+    ],
+    "partb_recall": 1.0,
+    "partb_all": true,
+    "partb_precision": 1.0,
+    "partb_keys": 1,
+    "partb_missing": []
+  },
+  {
+    "id": 5,
+    "kind": "lookup",
+    "gold_size": 1,
+    "rag8_recall": 0.0,
+    "rag20_recall": 0.0,
+    "rag8_all": false,
+    "rag20_all": false,
+    "rag8_precision": 0.0,
+    "rag8_missing": [
+      "orders:10409"
+    ],
+    "partb_recall": 1.0,
+    "partb_all": true,
+    "partb_precision": 1.0,
+    "partb_keys": 1,
+    "partb_missing": []
+  },
+  {
+    "id": 6,
+    "kind": "count_total",
+    "gold_size": 3,
+    "rag8_recall": 0.3333333333333333,
+    "rag20_recall": 0.6666666666666666,
+    "rag8_all": false,
+    "rag20_all": false,
+    "rag8_precision": 0.125,
+    "rag8_missing": [
+      "orders:10365",
+      "orders:10409"
+    ],
+    "partb_recall": 1.0,
+    "partb_all": true,
+    "partb_precision": 1.0,
+    "partb_keys": 3,
+    "partb_missing": []
+  },
+  {
+    "id": 7,
+    "kind": "count_total",
+    "gold_size": 6,
+    "rag8_recall": 0.16666666666666666,
+    "rag20_recall": 1.0,
+    "rag8_all": false,
+    "rag20_all": true,
+    "rag8_precision": 0.125,
+    "rag8_missing": [
+      "returns:R0037",
+      "returns:R0039",
+      "returns:R0042",
+      "returns:R0043",
+      "returns:R0044"
+    ],
+    "partb_recall": 1.0,
+    "partb_all": true,
+    "partb_precision": 1.0,
+    "partb_keys": 6,
+    "partb_missing": []
+  },
+  {
+    "id": 8,
+    "kind": "count_total",
+    "gold_size": 6,
+    "rag8_recall": 0.0,
+    "rag20_recall": 0.3333333333333333,
+    "rag8_all": false,
+    "rag20_all": false,
+    "rag8_precision": 0.0,
+    "rag8_missing": [
+      "returns:R0037",
+      "returns:R0038",
+      "returns:R0039",
+      "returns:R0042",
+      "returns:R0043",
+      "returns:R0044"
+    ],
+    "partb_recall": 1.0,
+    "partb_all": true,
+    "partb_precision": 1.0,
+    "partb_keys": 6,
+    "partb_missing": []
+  },
+  {
+    "id": 9,
+    "kind": "count_total",
+    "gold_size": 55,
+    "rag8_recall": 0.12727272727272726,
+    "rag20_recall": 0.18181818181818182,
+    "rag8_all": false,
+    "rag20_all": false,
+    "rag8_precision": 0.875,
+    "rag8_missing": [
+      "orders:10413",
+      "orders:10414",
+      "orders:10415",
+      "orders:10416",
+      "orders:10418",
+      "orders:10419"
+    ],
+    "partb_recall": 1.0,
+    "partb_all": true,
+    "partb_precision": 1.0,
+    "partb_keys": 55,
+    "partb_missing": []
+  },
+  {
+    "id": 10,
+    "kind": "count_total",
+    "gold_size": 56,
+    "rag8_recall": 0.0,
+    "rag20_recall": 0.0,
+    "rag8_all": false,
+    "rag20_all": false,
+    "rag8_precision": 0.0,
+    "rag8_missing": [
+      "orders:10413",
+      "orders:10414",
+      "orders:10415",
+      "orders:10416",
+      "orders:10417",
+      "orders:10418"
+    ],
+    "partb_recall": 1.0,
+    "partb_all": true,
+    "partb_precision": 1.0,
+    "partb_keys": 56,
+    "partb_missing": []
+  },
+  {
+    "id": 11,
+    "kind": "policy",
+    "gold_size": 2,
+    "rag8_recall": 1.0,
+    "rag20_recall": 1.0,
+    "rag8_all": true,
+    "rag20_all": true,
+    "rag8_precision": 0.25,
+    "rag8_missing": [],
+    "partb_recall": 1.0,
+    "partb_all": true,
+    "partb_precision": 1.0,
+    "partb_keys": 2,
+    "partb_missing": []
+  },
+  {
+    "id": 12,
+    "kind": "policy",
+    "gold_size": 1,
+    "rag8_recall": 1.0,
+    "rag20_recall": 1.0,
+    "rag8_all": true,
+    "rag20_all": true,
+    "rag8_precision": 0.125,
+    "rag8_missing": [],
+    "partb_recall": 1.0,
+    "partb_all": true,
+    "partb_precision": 0.3333333333333333,
+    "partb_keys": 3,
+    "partb_missing": []
+  },
+  {
+    "id": 13,
+    "kind": "policy",
+    "gold_size": 2,
+    "rag8_recall": 1.0,
+    "rag20_recall": 1.0,
+    "rag8_all": true,
+    "rag20_all": true,
+    "rag8_precision": 0.25,
+    "rag8_missing": [],
+    "partb_recall": 1.0,
+    "partb_all": true,
+    "partb_precision": 1.0,
+    "partb_keys": 2,
+    "partb_missing": []
+  },
+  {
+    "id": 14,
+    "kind": "policy",
+    "gold_size": 2,
+    "rag8_recall": 1.0,
+    "rag20_recall": 1.0,
+    "rag8_all": true,
+    "rag20_all": true,
+    "rag8_precision": 0.25,
+    "rag8_missing": [],
+    "partb_recall": 0.5,
+    "partb_all": false,
+    "partb_precision": 0.3333333333333333,
+    "partb_keys": 3,
+    "partb_missing": [
+      "products:KW-SA-005"
+    ]
+  },
+  {
+    "id": 15,
+    "kind": "order_policy",
+    "gold_size": 3,
+    "rag8_recall": 0.0,
+    "rag20_recall": 0.0,
+    "rag8_all": false,
+    "rag20_all": false,
+    "rag8_precision": 0.0,
+    "rag8_missing": [
+      "customers:C106",
+      "orders:10452",
+      "policy:returns-policy-v2.md:L5"
+    ],
+    "partb_recall": 1.0,
+    "partb_all": true,
+    "partb_precision": 0.3333333333333333,
+    "partb_keys": 9,
+    "partb_missing": []
+  },
+  {
+    "id": 16,
+    "kind": "order_policy",
+    "gold_size": 3,
+    "rag8_recall": 0.3333333333333333,
+    "rag20_recall": 0.3333333333333333,
+    "rag8_all": false,
+    "rag20_all": false,
+    "rag8_precision": 0.125,
+    "rag8_missing": [
+      "customers:C119",
+      "orders:10495"
+    ],
+    "partb_recall": 1.0,
+    "partb_all": true,
+    "partb_precision": 0.42857142857142855,
+    "partb_keys": 7,
+    "partb_missing": []
+  },
+  {
+    "id": 17,
+    "kind": "order_policy",
+    "gold_size": 5,
+    "rag8_recall": 0.2,
+    "rag20_recall": 0.2,
+    "rag8_all": false,
+    "rag20_all": false,
+    "rag8_precision": 0.125,
+    "rag8_missing": [
+      "customers:C135",
+      "orders:10164",
+      "policy:returns-policy-v1.md:L5",
+      "products:KW-TX-005"
+    ],
+    "partb_recall": 1.0,
+    "partb_all": true,
+    "partb_precision": 0.625,
+    "partb_keys": 8,
+    "partb_missing": []
+  },
+  {
+    "id": 18,
+    "kind": "order_policy",
+    "gold_size": 2,
+    "rag8_recall": 0.5,
+    "rag20_recall": 0.5,
+    "rag8_all": false,
+    "rag20_all": false,
+    "rag8_precision": 0.125,
+    "rag8_missing": [
+      "policy:shipping.md:L3"
+    ],
+    "partb_recall": 1.0,
+    "partb_all": true,
+    "partb_precision": 1.0,
+    "partb_keys": 2,
+    "partb_missing": []
+  },
+  {
+    "id": 19,
+    "kind": "order_policy",
+    "gold_size": 2,
+    "rag8_recall": 0.0,
+    "rag20_recall": 0.0,
+    "rag8_all": false,
+    "rag20_all": false,
+    "rag8_precision": 0.0,
+    "rag8_missing": [
+      "orders:10452",
+      "policy:damaged-and-wrong-items.md:L3"
+    ],
+    "partb_recall": 1.0,
+    "partb_all": true,
+    "partb_precision": 0.5,
+    "partb_keys": 4,
+    "partb_missing": []
+  },
+  {
+    "id": 20,
+    "kind": "summary",
+    "gold_size": 3,
+    "rag8_recall": 0.6666666666666666,
+    "rag20_recall": 0.6666666666666666,
+    "rag8_all": false,
+    "rag20_all": false,
+    "rag8_precision": 0.25,
+    "rag8_missing": [
+      "tickets:T0068"
+    ],
+    "partb_recall": 1.0,
+    "partb_all": true,
+    "partb_precision": 0.375,
+    "partb_keys": 8,
+    "partb_missing": []
+  },
+  {
+    "id": 21,
+    "kind": "summary",
+    "gold_size": 1,
+    "rag8_recall": 0.0,
+    "rag20_recall": 1.0,
+    "rag8_all": false,
+    "rag20_all": true,
+    "rag8_precision": 0.0,
+    "rag8_missing": [
+      "tickets:T0069"
+    ],
+    "partb_recall": 1.0,
+    "partb_all": true,
+    "partb_precision": 0.25,
+    "partb_keys": 4,
+    "partb_missing": []
+  },
+  {
+    "id": 22,
+    "kind": "summary",
+    "gold_size": 1,
+    "rag8_recall": 0.0,
+    "rag20_recall": 1.0,
+    "rag8_all": false,
+    "rag20_all": true,
+    "rag8_precision": 0.0,
+    "rag8_missing": [
+      "tickets:T0068"
+    ],
+    "partb_recall": 1.0,
+    "partb_all": true,
+    "partb_precision": 0.5,
+    "partb_keys": 2,
+    "partb_missing": []
+  }
+]

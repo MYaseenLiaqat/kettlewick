@@ -17,6 +17,11 @@ python run.py
 `python run.py` is the one startup command. It needs no `.env` and no key: without a key it uses its own checked
 template wording. It listens on http://127.0.0.1:8000. Check it with:
 
+Manual-check page: open http://127.0.0.1:8000/ in a browser. Ask a question, read the answer, method and evidence,
+and record your own expected answer, notes and a verdict (Unchecked, Correct, Mismatch) per entry. History is kept in
+this browser only (localStorage, tied to this exact address) and can be downloaded as JSON. Only the question is sent
+to `/ask`. No login: for localhost use only.
+
 ```
 curl http://127.0.0.1:8000/health
 curl -X POST http://127.0.0.1:8000/ask -H "Content-Type: application/json" -d "{\"question\": \"Where is order 10515?\"}"
