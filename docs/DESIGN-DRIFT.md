@@ -1,42 +1,46 @@
-# Design drift: what changed from the design, and why
+# Design drift: what changed, and why
 
-Decisions and who approved each are in `docs/DECISIONS.md`.
+The decisions and who approved them are recorded in `docs/DECISIONS.md`.
 
-## 1. The design files
+## Design history
 
-- **Root `design.md`** was my first draft. It was committed in `70ec57b` ("Initial project design draft"). I have removed it from the current tree because the assignment wants the design at `docs/DESIGN.md`. It is still in Git history: `git show 70ec57b:design.md`.
-- **`f265068`** ("AI reviewed and Updated design file") added a longer version at `docs/design.md`, reviewed with Codex. Both of these commits came before any code in `src/`. The Part B commit renamed that file to `docs/DESIGN.md`.
-- **The current `docs/DESIGN.md`** is a rewrite of the first draft in plainer words, with every Part A item covered. It keeps the Part A decisions, including Qwen3 8B on Ollama. I did not change a decision to match what I built later. Because I rewrote the text after Part B, its last commit date is later than the code; the decisions themselves were already committed in `70ec57b` and `f265068`.
+My first draft was the root `design.md`, committed before the application code. A longer, reviewed version was later committed as `docs/design.md`, also before the code was built. The current `docs/DESIGN.md` is a clearer rewrite that keeps the same main decisions. The first draft is no longer in the project folder, but it remains in Git history.
 
-## 2. From the first draft to the full design
+## What I clarified in the design
 
-When I wrote the first draft up in full, I changed these things:
+As I worked through the design, I made a few parts more specific:
 
-- **Who the answer is for.** Agents can see internal figures. A draft for a customer may use only that customer's records and no internal figures.
-- **The refund rule.** My first draft said "never promise about a refund". That is too wide, because the assistant should still be able to explain what the policy says. The rule became: it may explain the policy, but it never approves or issues a refund.
-- **The checks.** "Checks for response" was too vague. Every order number, amount and date in an answer must match the evidence, and an answer that cannot be checked is withheld.
-- **Which policy applies.** It depends on the order date, the customer's tier and what happened to the item.
-- **More failure modes.** Missing data, unclear orders, conflicting policies and the model being down.
+- Customer drafts should use only that customer's records and should not show internal figures.
+- The assistant can explain refund policy, but it must not approve or issue refunds.
+- Answers should be checked against evidence, including IDs, amounts, and dates.
+- The policy that applies depends on the order date and, where relevant, the customer's tier.
+- Missing or unclear information should lead to a question or agent review, not a guess.
 
-## 3. What changed when the service was built
+## What changed during implementation
 
-1. **Model provider.** The design chose Qwen3 8B through Ollama. The service uses a small provider interface with a hosted free-tier provider (Groq, model `openai/gpt-oss-20b`) behind it, because I asked for a free hosted API. With no key it uses a no-model provider and still works. I never ran Qwen on this machine, which has about 8 GB of RAM and no real GPU, so I cannot say how it would have performed. Python's own certificate list failed on this machine, so the Groq call checks TLS against the operating system's certificate store (the `truststore` package); verification is not turned off.
-2. **What the model does.** The design had the model help with question phrasing and wording. In the service, a rule-based router (keywords and patterns in Python) decides the question kind. The model never sees the question. It may only reword two kinds of finished answer: an order lookup and a count or total. It never sees ticket text, customer names or emails, and an answer that contains a customer id is not sent. Policy decisions (Yes/No, deadlines, warranty, fees) and ticket summaries always use the checked template, because the grounding check cannot see a flipped Yes/No. Tickets are labelled by keyword rules (English and Roman Urdu); a ticket the rules cannot label is marked for an agent to read.
-3. **Provider failure.** The design said to return a clear error, or a template answer if it passes the same checks. The service uses the checked template as the normal fallback when the model fails, times out, is missing, or returns text that fails the check, and it says why in `method`. It returns `refused` only when even the template fails the check.
-4. **What the grounding check covers.** The design said order number, amount and date. The check covers every id (order, ticket, customer, return, SKU), every number and every date, and also blocks other customers' names and emails in customer drafts. It is a set check against the evidence, so it does not prove a number is attached to the right field.
-5. **Policy rules.** The numbers (14, 30 and 45 days, fees, refund times) are written in code, each tied to the policy line that states it, and a test fails if that line changes. A new policy version needs new code; until then return questions are refused.
-6. **Customer mode.** The design only said customer drafts use that customer's evidence. It is now an `audience` field (default `agent`). Customer mode needs `order_id` or `customer_id`, refuses counts, totals and summaries, and refuses a question that names another customer's order or id. The greeting and closing line are added by code, not by the model.
-7. **Assumptions the design did not state.** There is no public-holiday list, so delivery windows assume none and say so. "Orders cancelled in a month" is counted by order date, because the data has no cancellation date. Revenue means the sum of `order_total` over non-cancelled orders, before refunds. A warranty's last day is the delivery date plus N months, inclusive.
-8. **A manual-check page** at `GET /` (`src/copilot/static/index.html`) was added after the build. The design has no frontend. It sends only `{question}` in agent mode to `/ask`. Review history, expected answers and notes stay in the browser and are never sent to the API or the model. It is for localhost use and has no login.
-9. **Part C found six failures,** which led to small router and wording fixes (singular "ticket" questions, "shipping free", "return requests", marketing questions, a cancelled order's shipping method, and a plain Yes/No for "is shipping free"). Details are in `eval/RESULTS.md`.
-10. **The Part C experiment is a local retrieval-only test,** not the full RAG baseline the assignment suggests. A RAG baseline needs a model to answer, ticket text must not go to Groq, and no local answering model runs well here. The experiment supports the design's rejection of retrieval as the main path for structured questions. It does not measure the quality of generated answers.
-11. **Part D** (`review/`) is separate from the service. In `review/support_bot.py` the fixed module does not use a model at all: a word check on a model's reword could not be trusted to keep a Yes/No decision, so the reply is the code's own sentence. This fits the design's principle, and it does not change the service.
+The design chose a local Qwen model through Ollama. I used Groq's free API instead because a local model was not practical on my computer. The model is optional: the service also runs without a key and uses its own template wording. TLS certificate checks remain enabled.
 
-## 4. Outside the first Part B build, finished later
+Python handles the lookups, counts, totals, date calculations, and policy decisions. It also routes questions using rules. The model may reword finished order lookups and counts or totals, but it does not receive the original question or ticket text. Policy decisions and ticket summaries use templates because a number check cannot reliably catch a changed Yes/No meaning. Answers containing a customer ID stay local.
 
-The first Part B build covered the service and its tests only. These were left out of it, and were completed afterwards:
+The service falls back to its checked template if the model is unavailable, times out, or returns wording that fails the grounding check. That check covers IDs, numbers, and dates, and it blocks other customers' names and emails in customer drafts. It checks whether values appear in the evidence; it does not fully understand whether the answer's meaning is correct.
 
-- the evaluation set, results and experiment (Part C, in `eval/`);
-- the review of the teammate's code, with fixes and tests (Part D, in `review/` and `tests/`).
+Customer mode became an explicit `audience` option. It needs an order or customer ID, refuses internal counts, totals, and summaries, and limits the draft to that customer's records. The greeting and closing are added by code.
 
-These were never built: an agent framework such as LangChain (no benefit for fixed queries), Docker, automatic refunds or sending replies. Part E, the live session, is still to come.
+Some rules had to be made explicit because the data or policies leave room for interpretation:
+
+- There is no holiday calendar, so delivery estimates say that no public holidays were excluded.
+- Monthly cancellation counts use the order date because there is no cancellation date.
+- Revenue is the total of non-cancelled order totals, before refunds.
+- The warranty end date includes the delivery date plus the stated number of months.
+
+I added a small page at `/` after the first service build so I could compare answers with the source files. It sends only the question to the API; review notes and expected answers stay in the browser. It is intended for localhost use and has no login.
+
+## Work completed after the first build
+
+The first evaluation found six question-routing and wording gaps. I fixed them and recorded the results in `eval/RESULTS.md`. The experiment uses local retrieval, not a full RAG system that generates answers. It checks whether relevant information can be retrieved, but it does not measure generated-answer quality.
+
+Part D is a separate review of the supplied AI-written module in `review/`. I changed its return decision to use code-written wording after tests showed that a model could still make a safe-looking answer misleading. That change is limited to the Part D sample; it does not remove the optional model from the main service.
+
+## What I left out
+
+I did not add LangChain, Docker, automatic refund approval, or automatic sending of customer replies. Those were not needed for the current scope.
